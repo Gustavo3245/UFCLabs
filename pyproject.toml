@@ -46,6 +46,9 @@ select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-q"
+markers = [
+    "integration: testes que exigem PostgreSQL local em execução",
+]
 
 [tool.mypy]
 python_version = "3.11"
