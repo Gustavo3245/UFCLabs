@@ -1,0 +1,61 @@
+version: 2
+
+sources:
+  - name: ufcstats
+    description: "Fonte mestra raspada de UFCStats.com (camada raw)."
+    schema: raw
+    tables:
+      - name: ufcstats_events
+        description: "Eventos concluídos (completed) e próximos eventos (upcoming)."
+        columns:
+          - name: event_id
+            description: "Hash único da URL do evento no UFCStats."
+            data_tests:
+              - unique
+              - not_null
+          - name: status
+            data_tests:
+              - not_null
+              - accepted_values:
+                  arguments:
+                    values: ["completed", "upcoming"]
+
+      - name: ufcstats_fighters
+        description: "Ficha física e cartel bruto dos lutadores no UFCStats."
+        columns:
+          - name: fighter_id
+            description: "Hash único da URL do lutador no UFCStats (ID Mestre)."
+            data_tests:
+              - unique
+              - not_null
+
+      - name: ufcstats_fights
+        description: "Lutas finalizadas e confrontos confirmados do próximo card."
+        columns:
+          - name: fight_id
+            description: "Hash único da URL da luta no UFCStats."
+            data_tests:
+              - unique
+              - not_null
+          - name: event_id
+            data_tests:
+              - not_null
+          - name: fighter_a_id
+            data_tests:
+              - not_null
+          - name: fighter_b_id
+            data_tests:
+              - not_null
+
+      - name: ufcstats_round_stats
+        description: "Estatísticas detalhadas por lutador e por round."
+        columns:
+          - name: fight_id
+            data_tests:
+              - not_null
+          - name: fighter_id
+            data_tests:
+              - not_null
+          - name: round_number
+            data_tests:
+              - not_null

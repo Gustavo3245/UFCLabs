@@ -1,0 +1,27 @@
+version: 2
+
+sources:
+  - name: ufc_external
+    description: "Fontes auxiliares de enriquecimento (UFC.com Rankings e Wikidata API)."
+    schema: raw
+    tables:
+      - name: ufc_rankings
+        description: "Snapshot semanal dos rankings oficiais do UFC.com."
+        columns:
+          - name: snapshot_date
+            data_tests:
+              - not_null
+          - name: division_raw
+            data_tests:
+              - not_null
+          - name: rank_position
+            data_tests:
+              - not_null
+
+      - name: wikidata_fighters
+        description: "Nacionalidade, país de nascimento e QID obtidos via Wikidata API."
+        columns:
+          - name: wikidata_qid
+            data_tests:
+              - unique
+              - not_null
