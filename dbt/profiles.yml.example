@@ -5,7 +5,7 @@ ufclabs:
     dev:
       type: postgres
       host: "{{ env_var('POSTGRES_HOST', 'localhost') }}"
-      port: "{{ env_var('POSTGRES_PORT', '5432') | int }}"
+      port: "{{ env_var('POSTGRES_PORT', '5433') | int }}"
       user: "{{ env_var('POSTGRES_USER', 'ufclabs') }}"
       password: "{{ env_var('POSTGRES_PASSWORD', 'ufclabs') }}"
       dbname: "{{ env_var('POSTGRES_DB', 'ufclabs') }}"

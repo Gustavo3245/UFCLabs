@@ -23,7 +23,7 @@ class Settings(BaseSettings):
     )
 
     database_url: SecretStr = Field(
-        default=SecretStr("postgresql://ufclabs:ufclabs@localhost:5432/ufclabs"),
+        default=SecretStr("postgresql://ufclabs:ufclabs@localhost:5433/ufclabs"),
         validation_alias=AliasChoices("UFCLABS_DATABASE_URL", "DATABASE_URL"),
         description="Connection string PostgreSQL (UFCLABS_DATABASE_URL ou DATABASE_URL).",
     )

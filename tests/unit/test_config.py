@@ -15,7 +15,7 @@ def test_settings_defaults(monkeypatch: pytest.MonkeyPatch) -> None:
 
     settings = Settings(_env_file=None)  # type: ignore[call-arg]
 
-    assert settings.get_database_dsn() == "postgresql://ufclabs:ufclabs@localhost:5432/ufclabs"
+    assert settings.get_database_dsn() == "postgresql://ufclabs:ufclabs@localhost:5433/ufclabs"
     assert settings.log_level == "INFO"
     assert settings.log_json is False
     assert settings.scrape_delay_sec == pytest.approx(0.75)
