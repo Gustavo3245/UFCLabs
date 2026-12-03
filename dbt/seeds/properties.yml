@@ -1,0 +1,20 @@
+version: 2
+
+seeds:
+  - name: weight_class_translations
+    description: "Tabela canônica de tradução das categorias de peso do UFC para PT-BR."
+    config:
+      column_types:
+        weight_class_en: text
+        weight_class_pt: text
+        weight_limit_kg: numeric(5,1)
+        is_womens: boolean
+    columns:
+      - name: weight_class_en
+        data_tests:
+          - unique
+          - not_null
+      - name: weight_class_pt
+        data_tests:
+          - unique
+          - not_null

@@ -1,0 +1,15 @@
+weight_class_en,weight_class_pt,weight_limit_kg,is_womens
+Women's Strawweight,Peso-Palha Feminino,52.2,true
+Women's Flyweight,Peso-Mosca Feminino,56.7,true
+Women's Bantamweight,Peso-Galo Feminino,61.2,true
+Women's Featherweight,Peso-Pena Feminino,65.8,true
+Flyweight,Peso-Mosca,56.7,false
+Bantamweight,Peso-Galo,61.2,false
+Featherweight,Peso-Pena,65.8,false
+Lightweight,Peso-Leve,70.3,false
+Welterweight,Peso-Meio-Médio,77.1,false
+Middleweight,Peso-Médio,83.9,false
+Light Heavyweight,Peso-Meio-Pesado,93.0,false
+Heavyweight,Peso-Pesado,120.2,false
+Catch Weight,Peso-Casado,,false
+Open Weight,Peso-Aberto,,false
