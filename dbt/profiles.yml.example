@@ -1,0 +1,25 @@
+# Copiar para `dbt/profiles.yml` para execução local (arquivo ignorado no Git)
+ufclabs:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: "{{ env_var('POSTGRES_HOST', 'localhost') }}"
+      port: "{{ env_var('POSTGRES_PORT', '5432') | int }}"
+      user: "{{ env_var('POSTGRES_USER', 'ufclabs') }}"
+      password: "{{ env_var('POSTGRES_PASSWORD', 'ufclabs') }}"
+      dbname: "{{ env_var('POSTGRES_DB', 'ufclabs') }}"
+      schema: staging
+      threads: 4
+      keepalives_idle: 0
+    prod:
+      type: postgres
+      host: "{{ env_var('POSTGRES_HOST') }}"
+      port: "{{ env_var('POSTGRES_PORT', '5432') | int }}"
+      user: "{{ env_var('POSTGRES_USER') }}"
+      password: "{{ env_var('POSTGRES_PASSWORD') }}"
+      dbname: "{{ env_var('POSTGRES_DB') }}"
+      schema: staging
+      threads: 4
+      sslmode: require
+      keepalives_idle: 0
