@@ -3,11 +3,19 @@
 from __future__ import annotations
 
 import json
+import logging
 
 import pytest
 import structlog
 
 from ufclabs.utils.logging import configure_logging, get_logger
+
+
+@pytest.fixture(autouse=True)
+def _reset_logging() -> None:
+    yield
+    structlog.reset_defaults()
+    logging.getLogger().handlers.clear()
 
 
 def test_configure_logging_json_output(capsys: pytest.CaptureFixture[str]) -> None:
