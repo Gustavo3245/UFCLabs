@@ -62,3 +62,55 @@ def test_db_init_applies_migrations(monkeypatch: pytest.MonkeyPatch, tmp_path: P
 
     assert result.exit_code == 0
     assert "001_initial_schema.sql" in result.stdout
+
+
+def test_ingest_espn_upcoming_dry_run(monkeypatch: pytest.MonkeyPatch) -> None:
+    from ufclabs.models import RawEspnEvent, RawEspnFight, RawEspnFighter
+    from ufclabs.scrapers.espn import EspnEventBundle
+
+    fake_bundle = EspnEventBundle(
+        event=RawEspnEvent(
+            event_id="600062700",
+            event_url="https://example.test/events/600062700",
+            name="UFC Fight Night",
+            status="upcoming",
+        ),
+        fighters=[
+            RawEspnFighter(
+                fighter_id="1",
+                fighter_url="https://example.test/athletes/1",
+                full_name="Fighter A",
+            )
+        ],
+        fights=[
+            RawEspnFight(
+                fight_id="100",
+                fight_url="https://example.test/fights/100",
+                event_id="600062700",
+                fighter_a_id="1",
+                fighter_b_id="2",
+                status="upcoming",
+            )
+        ],
+        fight_stats=[],
+        judge_scorecards=[],
+    )
+
+    class _FakeClient:
+        def __init__(self, _http: Any) -> None:
+            pass
+
+        def fetch_upcoming_event_ids(self) -> list[str]:
+            return ["600062700"]
+
+        def fetch_event_bundle(self, event_id: str, **_kwargs: Any) -> EspnEventBundle:
+            assert event_id == "600062700"
+            return fake_bundle
+
+    monkeypatch.setattr(cli, "EspnClient", _FakeClient)
+
+    result = runner.invoke(cli.app, ["ingest", "espn", "--mode", "upcoming", "--dry-run"])
+
+    assert result.exit_code == 0
+    assert "[DRY-RUN]" in result.stdout
+    assert "1 evento(s), 1 luta(s), 1 lutador(es)" in result.stdout

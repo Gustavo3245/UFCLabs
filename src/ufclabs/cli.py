@@ -2,15 +2,24 @@
 
 from __future__ import annotations
 
+from datetime import UTC, datetime
 from pathlib import Path
-from typing import Annotated
+from typing import Annotated, Literal
 
 import typer
 
 from ufclabs import __version__
 from ufclabs.config import get_settings
-from ufclabs.db import apply_sql_migrations, check_connection, get_connection
-from ufclabs.exceptions import DatabaseError
+from ufclabs.db import (
+    apply_sql_migrations,
+    check_connection,
+    get_connection,
+    get_existing_completed_event_ids,
+    persist_espn_event_bundle,
+)
+from ufclabs.exceptions import DatabaseError, UfcLabsError
+from ufclabs.scrapers.espn import EspnClient
+from ufclabs.utils.http import PoliteHttpClient
 from ufclabs.utils.logging import configure_logging
 
 app = typer.Typer(
@@ -19,7 +28,9 @@ app = typer.Typer(
     no_args_is_help=True,
 )
 db_app = typer.Typer(help="Operações de verificação e inicialização do PostgreSQL.")
+ingest_app = typer.Typer(help="Rotinas de ingestão incremental para a camada raw.")
 app.add_typer(db_app, name="db")
+app.add_typer(ingest_app, name="ingest")
 
 
 @app.callback()
@@ -74,5 +85,92 @@ def db_init(
 
     typer.secho(
         f"Bootstrap concluído ({len(applied)} arquivo(s)): {', '.join(applied)}",
+        fg=typer.colors.GREEN,
+    )
+
+
+@ingest_app.command("espn")
+def ingest_espn(
+    mode: Annotated[
+        Literal["upcoming", "completed"],
+        typer.Option("--mode", help="Modo de ingestão: `upcoming` ou `completed`."),
+    ] = "upcoming",
+    season: Annotated[
+        list[int] | None,
+        typer.Option(
+            "--season",
+            help="Ano(s) da temporada para `--mode completed` (pode repetir a flag).",
+        ),
+    ] = None,
+    limit: Annotated[
+        int | None,
+        typer.Option("--limit", min=1, help="Limita a quantidade máxima de eventos coletados."),
+    ] = None,
+    full_refresh: Annotated[
+        bool,
+        typer.Option("--full-refresh", help="Reingere eventos `completed` já salvos no banco."),
+    ] = False,
+    dry_run: Annotated[
+        bool,
+        typer.Option("--dry-run", help="Coleta e valida sem gravar no PostgreSQL."),
+    ] = False,
+) -> None:
+    """Ingere eventos, lutas, lutadores, stats e papeletas da ESPN MMA API na camada `raw`."""
+    settings = get_settings()
+    existing_completed: set[str] = set()
+    if mode == "completed" and not full_refresh and not dry_run:
+        try:
+            with get_connection(settings) as conn:
+                existing_completed = get_existing_completed_event_ids(conn)
+        except DatabaseError as exc:
+            typer.secho(
+                f"Erro ao consultar eventos existentes: {exc}", fg=typer.colors.RED, err=True
+            )
+            raise typer.Exit(code=1) from exc
+
+    totals = {"events": 0, "fighters": 0, "fights": 0, "fight_stats": 0, "judge_scorecards": 0}
+    try:
+        with PoliteHttpClient(settings) as http:
+            client = EspnClient(http)
+            if mode == "upcoming":
+                candidate_ids = client.fetch_upcoming_event_ids()
+            else:
+                target_seasons = season or [datetime.now(tz=UTC).year]
+                candidate_ids = []
+                for year in target_seasons:
+                    candidate_ids.extend(client.fetch_season_event_ids(year))
+                if not full_refresh:
+                    candidate_ids = [eid for eid in candidate_ids if eid not in existing_completed]
+
+            processed = 0
+            for event_id in candidate_ids:
+                if limit is not None and processed >= limit:
+                    break
+                bundle = client.fetch_event_bundle(event_id, expected_status=mode)
+                if bundle is None:
+                    continue
+
+                if dry_run:
+                    totals["events"] += 1
+                    totals["fighters"] += len(bundle.fighters)
+                    totals["fights"] += len(bundle.fights)
+                    totals["fight_stats"] += len(bundle.fight_stats)
+                    totals["judge_scorecards"] += len(bundle.judge_scorecards)
+                else:
+                    with get_connection(settings) as conn:
+                        counts = persist_espn_event_bundle(conn, bundle)
+                    for key in totals:
+                        totals[key] += counts[key]
+                processed += 1
+    except UfcLabsError as exc:
+        typer.secho(f"Falha na ingestão ESPN: {exc}", fg=typer.colors.RED, err=True)
+        raise typer.Exit(code=1) from exc
+
+    prefix = "[DRY-RUN] " if dry_run else ""
+    typer.secho(
+        f"{prefix}Ingestão ESPN ({mode}) concluída: "
+        f"{totals['events']} evento(s), {totals['fights']} luta(s), "
+        f"{totals['fighters']} lutador(es), {totals['fight_stats']} stat(s), "
+        f"{totals['judge_scorecards']} papeleta(s).",
         fg=typer.colors.GREEN,
     )
