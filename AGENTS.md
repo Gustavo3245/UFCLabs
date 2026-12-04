@@ -42,7 +42,7 @@ Antes de executar tarefas nessas frentes, ativar e seguir a skill correspondente
 - `ufclabs-python-coding` — Padrões Python (`uv`, Pydantic v2, tipagem, logging, `ruff`, `pytest`).
 - `ufclabs-data-modeling` — Modelagem PostgreSQL, dbt Core (`raw → staging → marts`), conversões métricas e traduções PT-BR.
 - `ufclabs-scraping-pipeline` — Engenharia de scrapers multi-fonte, rate-limiting, `UPSERT` idempotente e conciliação (`rapidfuzz` + `overrides.csv`).
-- `ufclabs-git-workflow` — Conventional Commits em PT-BR, branches, tags SemVer (`vX.Y.Z`) e checklist pré-commit.
+- `ufclabs-git-workflow` — Conventional Commits em PT-BR (granulares/atômicos), branches, tags SemVer (`X.Y.Z`) e checklist pré-commit.
 - `ufclabs-ci-automation` — Workflows GitHub Actions custo R$ 0 (CI, job diário `upcoming`, job semanal pós-evento).
 
 ## 7. Estado Atual & Roadmap

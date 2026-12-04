@@ -1,10 +1,11 @@
 ---
 name: ufclabs-git-workflow
 description: >-
-  Padroniza mensagens de commit (Conventional Commits em PT-BR), convenção de
-  branches, versionamento semântico (tags vX.Y.Z), changelog e checklist
-  pré-commit no UfcLabs. Use esta skill sempre que for criar commits, abrir
-  branches, gerar tags de release ou organizar o histórico Git do projeto.
+  Padroniza mensagens de commit (Conventional Commits em PT-BR), granularidade
+  de commits atômicos, convenção de branches, versionamento semântico (tags
+  anotadas X.Y.Z sem prefixo v), changelog e checklist pré-commit no UfcLabs.
+  Use esta skill sempre que for criar commits, abrir branches, gerar tags de
+  release ou organizar o histórico Git do projeto.
 ---
 
 # UfcLabs — Padrão de Git, Commits & Tags
@@ -40,54 +41,64 @@ Formato obrigatório:
 ### Escopos canônicos do UfcLabs
 
 Usar escopos curtos e consistentes (em inglês/kebab-case):
-- `scraper` (ou `ufcstats`, `rankings`, `wikidata`, `mmadecisions`)
+- `espn` / `scraper` (ou `rankings`, `wikidata`)
 - `db` (conexão, migrations `sql/`, loaders `raw`)
 - `dbt` (ou `staging`, `marts`, `macros`)
 - `reconciliation` (`rapidfuzz`, `data/overrides.csv`)
 - `cli` (comandos CLI do pacote `ufclabs`)
+- `config` / `utils` / `python` / `git`
 - `ci` (GitHub Actions)
 - `skills` (`.agents/skills/`)
 - `web` (frontend Next.js futuro)
-- `docs` (arquitetura, modelagem, ADRs)
+- `docs` (arquitetura, modelagem, README, LICENSE, ADRs)
 
-### Regras de escrita da mensagem
+### Regras de escrita e granularidade
 
 - Primeira linha com no máximo **72 caracteres**, sem ponto final e usando **verbo no imperativo** em PT-BR (`adicionar`, `corrigir`, `criar`, `atualizar`, `remover`).
-- Commits atômicos: 1 responsabilidade clara por commit (não misturar novo scraper com refatoração de CI).
+- **Commits granulares e atômicos (obrigatório):** commitar cada unidade importante isoladamente (uma função, método, parser, contrato, modelo dbt, workflow ou ajuste de infra), **nunca** acumular um módulo inteiro ou um prompt completo em um único commit gigante.
 - Exemplos válidos:
   - `chore(skills): adicionar skills base de arquitetura, código, dbt e git`
-  - `feat(ufcstats): implementar scraper incremental de eventos concluídos`
+  - `feat(espn): implementar parsers JSON para eventos, lutas, atletas e stats`
   - `fix(dbt): tratar divisão por zero no cálculo de defesa de quedas`
   - `feat(marts)!: alterar escala do radar de estilo para 0 a 100`
 
 ## 2. Padrão de Branches
 
-- `main`: branch principal sempre estável e deployável.
+- `main`: branch principal estável e deployável.
+- `development`: branch de integração contínua das entregas antes de subir para `main`.
 - Branches de trabalho curtas com prefixo:
-  - `feat/<escopo>-<resumo-curto>` (ex.: `feat/ufcstats-events-scraper`)
+  - `feat/<escopo>-<resumo-curto>` (ex.: `feat/espn-events-collector`)
   - `fix/<escopo>-<resumo-curto>` (ex.: `fix/dbt-height-conversion`)
   - `chore/<resumo-curto>` (ex.: `chore/setup-uv-postgres`)
-  - `docs/<resumo-curto>` (ex.: `docs/adr-dbt-core`)
+  - `docs/<resumo-curto>` (ex.: `docs/readme-tecnico`)
 
-## 3. Versionamento Semântico e Tags (`vX.Y.Z`)
+## 3. Versionamento Semântico e Tags (`X.Y.Z`)
 
-Usar **Semantic Versioning (SemVer)** com tags anotadas (`git tag -a`):
+Usar **Semantic Versioning (SemVer)** no formato **`X.Y.Z`** (sem prefixo `v`), sempre com **tags anotadas** (`git tag -a`) aplicadas sobre marcos objetivos do histórico de commits:
 
-- **`v0.x.y` (Fase de construção / pré-lançamento público):**
-  - `v0.1.0`: Fundação do projeto (estrutura Python/`uv`, Postgres local, schema `raw` + scraper UFCStats).
-  - `v0.2.0`: Camadas `staging` e `marts` em dbt Core validadas (Radar de Estilo + Raio-X do Próximo Card).
-  - `v0.3.0`: Enriquecimento multi-fonte (`ufc_rankings` + `wikidata` + conciliação) e automação GitHub Actions.
-  - `v0.4.0`: MVP Web (Next.js) com Pilar 1 e Pilar 2.
-- **`v1.0.0`:** Lançamento público do produto UfcLabs em produção.
-- **Sufixos de pré-release** quando necessário: `v0.2.0-rc.1`.
+- **Quando incrementar `PATCH` (`0.x.Y`, começando em `0.0.1`):**
+  - Alterações menores ou blocos objetivos incrementais (setup de ambiente, ajustes de porta/Docker, documentação, licença, testes adicionais, correções pontuais ou novas utilidades isoladas).
+- **Quando incrementar `MINOR` (`0.X.0`):**
+  - Grandes marcos funcionais ou entregas completas de uma camada/capacidade do projeto:
+    - `0.1.0`: Pipeline completo de ingestão incremental da ESPN MMA API para `raw.espn_*`.
+    - `0.2.0`: Camada analítica completa em dbt Core (`staging`, `intermediate`, `marts` Pilares 1 e 2 + testes).
+    - `0.3.0`: Automação custo R$ 0 com GitHub Actions (`ci.yml`, cron diário e semanal).
+    - `0.4.0`: MVP Web (`web/` em Next.js) com Pilar 1 e Pilar 2.
+- **Quando incrementar `MAJOR` (`1.0.0`):**
+  - Lançamento público do produto UfcLabs em produção (ou mudanças incompatíveis após `1.0.0`).
+- **Sufixos de pré-release** quando necessário: `0.4.0-rc.1`.
 
-### Comando padrão para criar tag
+### Comando padrão para criar e publicar tags
 
 ```bash
-git tag -a v0.1.0 -m "Release v0.1.0: fundação do pipeline e scraper UFCStats"
+# Criar tag anotada no HEAD (ou informando o hash do commit do marco)
+git tag -a 0.3.2 -m "0.3.2: descrição objetiva do marco"
+
+# Publicar tags no remoto (apenas quando solicitado pelo usuário)
+git push origin --tags
 ```
 
-> Nunca criar tags leves (`git tag v0.1.0` sem `-a`) e nunca mover/sobrescrever uma tag já publicada no remoto.
+> Nunca criar tags leves (`git tag 0.3.2` sem `-a`) e nunca mover/sobrescrever uma tag já publicada no remoto.
 
 ## 4. Checklist Pré-Commit (Obrigatório)
 
