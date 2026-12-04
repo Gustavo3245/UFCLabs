@@ -15,6 +15,11 @@ EXPECTED_TABLES: dict[str, set[str]] = {
         "ufcstats_round_stats",
         "ufc_rankings",
         "wikidata_fighters",
+        "espn_events",
+        "espn_fighters",
+        "espn_fights",
+        "espn_fight_stats",
+        "espn_judge_scorecards",
     },
     "staging": {
         "events",
@@ -109,8 +114,8 @@ def test_postgres_connection_and_idempotent_bootstrap() -> None:
     with get_connection(settings) as conn:
         second_run = apply_sql_migrations(conn, settings.sql_dir)
 
-    assert first_run == ["001_initial_schema.sql"]
-    assert second_run == ["001_initial_schema.sql"]
+    assert first_run == ["001_initial_schema.sql", "002_espn_raw_schema.sql"]
+    assert second_run == ["001_initial_schema.sql", "002_espn_raw_schema.sql"]
 
 
 @pytest.mark.integration
