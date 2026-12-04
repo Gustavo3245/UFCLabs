@@ -6,6 +6,8 @@ build-backend = "hatchling.build"
 name = "ufclabs"
 version = "0.1.0"
 description = "Pipeline de dados e análises avançadas do UFC voltado para a comunidade PT-BR"
+license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.11"
 dependencies = [
     "beautifulsoup4>=4.12.3",
