@@ -78,13 +78,15 @@ Cada fonte externa escreve em sua própria tabela bruta, usando `UPSERT` (`ON CO
 
 | Tabela | Fonte | O que armazena |
 | :--- | :--- | :--- |
-| `raw.ufcstats_events` | UFCStats.com | Lista de eventos passados (`completed`) e futuros (`upcoming`). |
-| `raw.ufcstats_fighters` | UFCStats.com | Ficha bruta de cada lutador (altura em pés/polegadas, peso em libras, cartel bruto). |
-| `raw.ufcstats_fights` | UFCStats.com | Lutas vinculadas a um evento (tanto resultados finalizados quanto confrontos futuros). |
-| `raw.ufcstats_round_stats` | UFCStats.com | Estatísticas detalhadas por round (golpes por alvo: cabeça/corpo/pernas; por posição: distância/clinch/solo; quedas; controle). |
-| `raw.ufc_rankings` | UFC.com | Snapshot semanal dos rankings oficiais por divisão. |
-| `raw.wikidata_fighters` | Wikidata API | Nacionalidade, país de nascimento e QID do lutador. |
-| `raw.mmadecisions_scorecards` | MMADecisions *(Fase 2)* | Notas dos 3 juízes por round para lutas decididas por pontos. |
+| `raw.espn_events` | **ESPN MMA JSON API** *(Principal — Fase 1)* | Eventos passados (`completed`, desde 1993) e futuros (`upcoming`) com data, arena, cidade, estado e país. |
+| `raw.espn_fighters` | **ESPN MMA JSON API** *(Principal — Fase 1)* | Ficha física numérica/bruta (`height_inches`, `weight_lbs`, `reach_inches`), base, academia, cartel e nacionalidade (`citizenship`, `country_code`). |
+| `raw.espn_fights` | **ESPN MMA JSON API** *(Principal — Fase 1)* | Lutas finalizadas e confrontos confirmados do próximo card (`bout_order`, `card_segment`, método, round, relógio e árbitro). |
+| `raw.espn_fight_stats` | **ESPN MMA JSON API** *(Principal — Fase 1)* | 42 métricas técnicas por lutador/luta (knockdowns, golpes significativos por alvo × posição, quedas, slams, finalizações, avanços de posição e tempo de controle). |
+| `raw.espn_judge_scorecards` | **ESPN MMA JSON API** *(Principal — Fase 1)* | Pontuação final dos 3 juízes por lutador em lutas encerradas por decisão. |
+| `raw.ufc_rankings` | UFC.com *(Opcional)* | Snapshot semanal dos rankings oficiais por divisão. |
+| `raw.wikidata_fighters` | Wikidata API *(Opcional)* | Enriquecimento biográfico complementar (cidade natal e QID). |
+
+> **Nota sobre desacoplamento:** As tabelas `raw.ufcstats_*` do DDL inicial foram mantidas em `sql/001_initial_schema.sql` por compatibilidade histórica, mas a fonte ativa da Fase 1 é a ESPN MMA JSON API (`sql/002_espn_raw_schema.sql`), permitindo migração futura para API esportiva licenciada trocando apenas a camada `raw`.
 
 ---
 

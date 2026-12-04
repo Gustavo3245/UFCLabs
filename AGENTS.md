@@ -22,12 +22,11 @@ Este arquivo fornece o contexto completo do projeto **UfcLabs** para sessões do
 - **Únicos gastos justificáveis (apenas se o projeto escalar):** Banco de dados PostgreSQL (começando no free tier do Supabase ou Neon) e hospedagem web/domínio (Vercel/Cloudflare Pages free tier + domínio `.com.br`).
 
 ## 4. Fontes de Dados & Estratégia de União
-- **UFCStats.com (Fonte Mestre):** HTML estático. Fornece eventos passados, próximos eventos (`upcoming`), lutadores e estatísticas round a round. O hash da URL do UFCStats é o **ID Mestre** (`fighter_id`, `event_id`, `fight_id`).
-- **UFC.com/rankings:** HTML simples. Fornece ranking oficial semanal por categoria e fotos/apelidos.
-- **Wikidata / Wikipedia API:** API pública oficial (JSON/SPARQL). Fornece nacionalidade e cidade natal para o recorte Brasil sem bloqueios anti-bot.
-- **MMADecisions.com (Fase 2):** HTML estático. Fornece papeletas oficiais de juízes round a round.
-- **Evitar inicialmente:** Tapology e Sherdog (bloqueios Cloudflare que dificultam automação gratuita).
-- **Conciliação de entidades:** Tabela `staging.fighter_external_ids` + `rapidfuzz` + arquivo versionado `data/overrides.csv` para casos ambíguos.
+- **ESPN MMA JSON API (Fonte Mestre — Fase 1 / Custo R$ 0):** Endpoints JSON abertos (`site.api.espn.com` + `sports.core.api.espn.com`), sem chave de API e sem bloqueios anti-bot. Cobre histórico de **1993 até o presente**, eventos futuros (`upcoming`), perfil físico, nacionalidade (`citizenship`), 42 métricas técnicas por luta (striking por alvo/posição, quedas, avanços de posição, tempo de controle) e pontuações dos juízes (`linescores`). O ID da ESPN é o **ID Mestre** da Fase 1 (`raw.espn_*`).
+- **Migração futura (ao monetizar o produto):** Arquitetura Medallion (`raw → staging → marts`) mantém a fonte isolada na camada `raw`, permitindo migrar para uma API esportiva licenciada (ex.: API-Sports / SportsDataIO) sem alterar `marts` nem o frontend.
+- **Fontes auxiliares (opcionais):** Wikidata / Wikipedia API (enriquecimento biográfico complementar) e UFC.com rankings.
+- **Evitar:** Fontes protegidas por desafios anti-bot / Cloudflare / proof-of-work (como `ufcstats.com`, Tapology e Sherdog).
+- **Conciliação de entidades:** Tabela `staging.fighter_external_ids` + `rapidfuzz` + arquivo versionado `data/overrides.csv` para mapear fontes auxiliares ao ID mestre.
 
 ## 5. Stack Tecnológica & Padrões Definidos
 - **Ambiente Python:** `uv` (`pyproject.toml` + `uv.lock`), Python 3.11+, `src-layout` (`src/ufclabs/`), `ruff` (lint/format) e `pytest`.
@@ -50,9 +49,9 @@ Antes de executar tarefas nessas frentes, ativar e seguir a skill correspondente
 - **Fase Atual:** **Fase 1 — Validação do Pipeline de Dados e Análises** (antes de construir o frontend web).
 - **Concluído:**
   - Definição da arquitetura, fontes de custo zero e pilares do produto.
-  - Modelagem inicial do banco de dados (`docs/modelagem-banco.md` e `sql/001_initial_schema.sql`).
+  - Modelagem inicial do banco de dados (`docs/modelagem-banco.md`, `sql/001_initial_schema.sql` e `sql/002_espn_raw_schema.sql`).
   - Definição das 6 workspace skills do projeto em `.agents/skills/`.
+  - Setup completo da Fase 1 (Parte 1): `uv`, `src-layout`, Docker PostgreSQL 16 (porta `5433`), CLI `ufclabs db check/init`, projeto `dbt Core` e cliente HTTP educado.
 - **Próximos Passos:**
-  1. Estruturar o ambiente Python (`pyproject.toml` com `uv`), `docker-compose.yml` (PostgreSQL local) e esqueleto do projeto `dbt/`.
-  2. Construir o scraper incremental do **UFCStats** (eventos passados, próximos cards, lutadores e estatísticas por round) com validação via Pydantic e fixtures de teste.
-  3. Criar os modelos dbt `raw` → `staging` → `marts` e validar as primeiras análises diferenciadas (Radar de Estilo + Raio-X do Próximo Card).
+  1. Concluir o coletor incremental da **ESPN MMA JSON API** (`upcoming` + `completed`, lutadores, 42 stats técnicas e notas de juízes) com validação Pydantic v2, fixtures JSON reais e carga `UPSERT` idempotente em `raw.espn_*`.
+  2. Criar os modelos dbt `raw` → `staging` → `marts` e validar as primeiras análises diferenciadas (Radar de Estilo + Raio-X do Próximo Card).

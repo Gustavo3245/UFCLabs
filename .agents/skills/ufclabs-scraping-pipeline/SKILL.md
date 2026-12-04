@@ -17,12 +17,12 @@ Esta skill define o padrão para coletar dados de múltiplas fontes externas com
 
 | Fonte | Módulo | Papel no UfcLabs | Chave Natural |
 | :--- | :--- | :--- | :--- |
-| **UFCStats.com** | `scrapers/ufcstats/` | **Fonte Mestra** (eventos `completed` e `upcoming`, lutadores, lutas e stats round a round) | Hash final da URL (`event_id`, `fighter_id`, `fight_id`) |
-| **UFC.com/rankings** | `scrapers/ufc_rankings/` | Snapshot semanal de rankings por divisão + slug/foto | `(snapshot_date, division_raw, rank_position)` |
-| **Wikidata / Wikipedia API** | `scrapers/wikidata/` | Nacionalidade (`country_code`, `nationality`) e cidade natal para o recorte Brasil | `wikidata_qid` (ex.: `Q12345`) |
-| **MMADecisions.com** *(Fase 2)* | `scrapers/mmadecisions/` | Papeletas oficiais de juízes round a round | ID da luta no MMADecisions |
+| **ESPN MMA JSON API** | `scrapers/espn/` | **Fonte Mestra da Fase 1 (Custo R$ 0)** — eventos `completed` (1993+) e `upcoming`, lutadores + nacionalidade, lutas, 42 métricas técnicas e notas de juízes | IDs numéricos da ESPN (`event_id`, `fighter_id`, `fight_id`) |
+| **API licenciada (Futuro — pós-monetização)** | `scrapers/<provider>/` | Substituição comercial da camada `raw` (ex.: API-Sports / SportsDataIO) sem alterar `marts` nem frontend | ID nativo do provedor mapeado em `staging.fighter_external_ids` |
+| **UFC.com/rankings** | `scrapers/ufc_rankings/` | Snapshot semanal de rankings por divisão + slug | `(snapshot_date, division_raw, rank_position)` |
+| **Wikidata / Wikipedia API** | `scrapers/wikidata/` | Enriquecimento biográfico complementar (cidade natal e QID) | `wikidata_qid` (ex.: `Q12345`) |
 
-> **Regra de bloqueio:** **Não** adicionar scrapers para Tapology ou Sherdog sem ADR aprovado, pois seus bloqueios anti-bot comprometem a automação gratuita no GitHub Actions.
+> **Regra de bloqueio:** **Nunca** implementar bypass de desafios anti-bot, Cloudflare ou *proof-of-work* (como `ufcstats.com`, Tapology ou Sherdog). Priorizar sempre APIs JSON abertas/documentadas ou licenciadas.
 
 ## 2. Boas Práticas de Rede (Scraping Educado e Estável)
 
