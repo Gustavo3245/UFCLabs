@@ -1,0 +1,58 @@
+{
+  "count": 4,
+  "pageIndex": 1,
+  "pageSize": 25,
+  "pageCount": 1,
+  "items": [
+    {
+      "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401744281/officials/2593952?lang=en&region=us",
+      "id": "2593952",
+      "firstName": "Sal",
+      "lastName": "D'amato",
+      "position": {
+        "name": "Judge",
+        "displayName": "Judge",
+        "id": "41"
+      },
+      "order": 3
+    },
+    {
+      "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401744281/officials/2594018?lang=en&region=us",
+      "id": "2594018",
+      "firstName": "Kerry",
+      "lastName": "Hatley",
+      "position": {
+        "name": "Referee",
+        "displayName": "Referee",
+        "id": "42"
+      },
+      "order": 0
+    },
+    {
+      "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401744281/officials/3023574?lang=en&region=us",
+      "id": "3023574",
+      "firstName": "Michael",
+      "lastName": "Bell",
+      "fullName": "Michael Bell",
+      "displayName": "Michael Bell",
+      "position": {
+        "name": "Judge",
+        "displayName": "Judge",
+        "id": "41"
+      },
+      "order": 2
+    },
+    {
+      "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401744281/officials/4319691?lang=en&region=us",
+      "id": "4319691",
+      "firstName": "David",
+      "lastName": "Lethaby",
+      "position": {
+        "name": "Judge",
+        "displayName": "Judge",
+        "id": "41"
+      },
+      "order": 1
+    }
+  ]
+}

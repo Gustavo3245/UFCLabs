@@ -1,0 +1,42 @@
+{
+  "count": 1,
+  "pageIndex": 1,
+  "pageSize": 25,
+  "pageCount": 1,
+  "items": [
+    {
+      "value": 83.0,
+      "displayValue": "83.0",
+      "period": 0,
+      "linescores": [
+        {
+          "value": 28.0,
+          "displayValue": "28",
+          "period": 0,
+          "official": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401744281/officials/2593952?lang=en&region=us"
+          },
+          "order": 3
+        },
+        {
+          "value": 28.0,
+          "displayValue": "28",
+          "period": 0,
+          "official": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401744281/officials/3023574?lang=en&region=us"
+          },
+          "order": 2
+        },
+        {
+          "value": 27.0,
+          "displayValue": "27",
+          "period": 0,
+          "official": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401744281/officials/4319691?lang=en&region=us"
+          },
+          "order": 1
+        }
+      ]
+    }
+  ]
+}

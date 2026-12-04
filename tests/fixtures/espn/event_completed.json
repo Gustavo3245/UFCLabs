@@ -1,0 +1,2239 @@
+{
+  "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441?lang=en&region=us",
+  "id": "600051441",
+  "guid": "8b21feb9-f9fa-34c6-9e87-0ca79414c830",
+  "uid": "s:3301~l:3321~e:600051441",
+  "date": "2025-01-11T21:00Z",
+  "name": "UFC Fight Night: Dern vs Ribas 2",
+  "shortName": "UFC Fight Night",
+  "season": {
+    "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/seasons/2025?lang=en&region=us"
+  },
+  "seasonType": {
+    "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/seasons/2025/types/2?lang=en&region=us"
+  },
+  "timeValid": true,
+  "competitions": [
+    {
+      "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401744281?lang=en&region=us",
+      "id": "401744281",
+      "guid": "393e8921-b5f3-3df6-b1ae-e484e0dcba9b",
+      "uid": "s:3301~l:3321~e:600051441~c:401744281",
+      "description": "3 Rnd (5-5-5)",
+      "date": "2025-01-11T21:00Z",
+      "endDate": "2025-01-11T21:00Z",
+      "lastUpdated": "2026-03-19T16:14Z",
+      "type": {
+        "id": "986",
+        "text": "Lightweight",
+        "abbreviation": "Lightweight"
+      },
+      "timeValid": true,
+      "neutralSite": false,
+      "previewAvailable": false,
+      "recapAvailable": false,
+      "boxscoreAvailable": true,
+      "lineupAvailable": false,
+      "gamecastAvailable": false,
+      "playByPlayAvailable": false,
+      "conversationAvailable": true,
+      "commentaryAvailable": false,
+      "pickcenterAvailable": false,
+      "summaryAvailable": true,
+      "liveAvailable": false,
+      "ticketsAvailable": false,
+      "shotChartAvailable": false,
+      "timeoutsAvailable": false,
+      "possessionArrowAvailable": false,
+      "onWatchESPN": true,
+      "recent": false,
+      "bracketAvailable": false,
+      "wallclockAvailable": false,
+      "highlightsAvailable": false,
+      "marquee": false,
+      "gameSource": {
+        "id": "2",
+        "description": "feed",
+        "state": "full"
+      },
+      "boxscoreSource": {
+        "id": "0",
+        "description": "none",
+        "state": "none"
+      },
+      "playByPlaySource": {
+        "id": "0",
+        "description": "none",
+        "state": "none"
+      },
+      "linescoreSource": {
+        "id": "2",
+        "description": "feed",
+        "state": "full"
+      },
+      "statsSource": {
+        "id": "0",
+        "description": "none",
+        "state": "none"
+      },
+      "venue": {
+        "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/venues/6176?lang=en&region=us",
+        "id": "6176",
+        "guid": "08fe13ed-19a1-3a27-a881-ac68e83f363f",
+        "fullName": "Meta APEX",
+        "address": {
+          "city": "Las Vegas",
+          "state": "NV",
+          "country": "USA"
+        },
+        "grass": false,
+        "indoor": true
+      },
+      "competitors": [
+        {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401744281/competitors/4423876?lang=en&region=us",
+          "id": "4423876",
+          "uid": "s:3301~a:4423876",
+          "type": "athlete",
+          "order": 2,
+          "winner": false,
+          "athlete": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/mma/athletes/4423876?lang=en&region=us"
+          },
+          "linescores": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401744281/competitors/4423876/linescores?lang=en&region=us"
+          },
+          "statistics": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401744281/competitors/4423876/statistics?lang=en&region=us"
+          },
+          "record": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/mma/athletes/4423876/records?lang=en&region=us"
+          }
+        },
+        {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401744281/competitors/5092398?lang=en&region=us",
+          "id": "5092398",
+          "uid": "s:3301~a:5092398",
+          "type": "athlete",
+          "order": 1,
+          "winner": true,
+          "athlete": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/mma/athletes/5092398?lang=en&region=us"
+          },
+          "linescores": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401744281/competitors/5092398/linescores?lang=en&region=us"
+          },
+          "statistics": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401744281/competitors/5092398/statistics?lang=en&region=us"
+          },
+          "record": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/mma/athletes/5092398/records?lang=en&region=us"
+          }
+        }
+      ],
+      "status": {
+        "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401744281/status?lang=en&region=us"
+      },
+      "odds": {
+        "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401744281/odds?lang=en&region=us"
+      },
+      "broadcasts": {
+        "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401744281/broadcasts?lang=en&region=us"
+      },
+      "officials": {
+        "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401744281/officials?lang=en&region=us"
+      },
+      "links": [
+        {
+          "language": "en-US",
+          "rel": [
+            "summary",
+            "desktop",
+            "competition"
+          ],
+          "href": "https://www.espn.com/mma/fightcenter/_/id/600051441/league/ufc/fightId/401744281",
+          "text": "Fightcenter",
+          "shortText": "FightCenter",
+          "isExternal": false,
+          "isPremium": false
+        }
+      ],
+      "format": {
+        "regulation": {
+          "periods": 3,
+          "displayName": "Round",
+          "slug": "round",
+          "clock": 300.0
+        }
+      },
+      "matchNumber": 14,
+      "cardSegment": {
+        "id": "174",
+        "description": "Prelims",
+        "name": "prelims1"
+      }
+    },
+    {
+      "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401738379?lang=en&region=us",
+      "id": "401738379",
+      "guid": "3370ceb8-349c-3e54-b7f1-0e4c524d6503",
+      "uid": "s:3301~l:3321~e:600051441~c:401738379",
+      "description": "3 Rnd (5-5-5)",
+      "date": "2025-01-11T21:00Z",
+      "endDate": "2025-01-11T21:00Z",
+      "lastUpdated": "2026-03-19T16:14Z",
+      "type": {
+        "id": "1006",
+        "text": "Women's Strawweight",
+        "abbreviation": "W Strawweight"
+      },
+      "timeValid": true,
+      "neutralSite": false,
+      "previewAvailable": false,
+      "recapAvailable": false,
+      "boxscoreAvailable": true,
+      "lineupAvailable": false,
+      "gamecastAvailable": false,
+      "playByPlayAvailable": false,
+      "conversationAvailable": true,
+      "commentaryAvailable": false,
+      "pickcenterAvailable": false,
+      "summaryAvailable": true,
+      "liveAvailable": false,
+      "ticketsAvailable": false,
+      "shotChartAvailable": false,
+      "timeoutsAvailable": false,
+      "possessionArrowAvailable": false,
+      "onWatchESPN": true,
+      "recent": false,
+      "bracketAvailable": false,
+      "wallclockAvailable": false,
+      "highlightsAvailable": false,
+      "marquee": false,
+      "gameSource": {
+        "id": "2",
+        "description": "feed",
+        "state": "full"
+      },
+      "boxscoreSource": {
+        "id": "0",
+        "description": "none",
+        "state": "none"
+      },
+      "playByPlaySource": {
+        "id": "0",
+        "description": "none",
+        "state": "none"
+      },
+      "linescoreSource": {
+        "id": "2",
+        "description": "feed",
+        "state": "full"
+      },
+      "statsSource": {
+        "id": "0",
+        "description": "none",
+        "state": "none"
+      },
+      "venue": {
+        "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/venues/6176?lang=en&region=us",
+        "id": "6176",
+        "guid": "08fe13ed-19a1-3a27-a881-ac68e83f363f",
+        "fullName": "Meta APEX",
+        "address": {
+          "city": "Las Vegas",
+          "state": "NV",
+          "country": "USA"
+        },
+        "grass": false,
+        "indoor": true
+      },
+      "competitors": [
+        {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401738379/competitors/5028019?lang=en&region=us",
+          "id": "5028019",
+          "uid": "s:3301~a:5028019",
+          "type": "athlete",
+          "order": 1,
+          "winner": true,
+          "athlete": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/mma/athletes/5028019?lang=en&region=us"
+          },
+          "statistics": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401738379/competitors/5028019/statistics?lang=en&region=us"
+          },
+          "record": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/mma/athletes/5028019/records?lang=en&region=us"
+          }
+        },
+        {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401738379/competitors/5060398?lang=en&region=us",
+          "id": "5060398",
+          "uid": "s:3301~a:5060398",
+          "type": "athlete",
+          "order": 2,
+          "winner": false,
+          "athlete": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/mma/athletes/5060398?lang=en&region=us"
+          },
+          "statistics": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401738379/competitors/5060398/statistics?lang=en&region=us"
+          },
+          "record": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/mma/athletes/5060398/records?lang=en&region=us"
+          }
+        }
+      ],
+      "status": {
+        "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401738379/status?lang=en&region=us"
+      },
+      "odds": {
+        "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401738379/odds?lang=en&region=us"
+      },
+      "broadcasts": {
+        "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401738379/broadcasts?lang=en&region=us"
+      },
+      "officials": {
+        "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401738379/officials?lang=en&region=us"
+      },
+      "links": [
+        {
+          "language": "en-US",
+          "rel": [
+            "summary",
+            "desktop",
+            "competition"
+          ],
+          "href": "https://www.espn.com/mma/fightcenter/_/id/600051441/league/ufc/fightId/401738379",
+          "text": "Fightcenter",
+          "shortText": "FightCenter",
+          "isExternal": false,
+          "isPremium": false
+        }
+      ],
+      "format": {
+        "regulation": {
+          "periods": 3,
+          "displayName": "Round",
+          "slug": "round",
+          "clock": 300.0
+        }
+      },
+      "matchNumber": 13,
+      "cardSegment": {
+        "id": "174",
+        "description": "Prelims",
+        "name": "prelims1"
+      }
+    },
+    {
+      "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401738373?lang=en&region=us",
+      "id": "401738373",
+      "guid": "db2f3600-adfa-3737-9644-bc161c0c3057",
+      "uid": "s:3301~l:3321~e:600051441~c:401738373",
+      "description": "3 Rnd (5-5-5)",
+      "date": "2025-01-11T21:00Z",
+      "endDate": "2025-01-11T21:00Z",
+      "lastUpdated": "2026-03-19T16:15Z",
+      "type": {
+        "id": "990",
+        "text": "Light Heavyweight",
+        "abbreviation": "Light Heavyweight"
+      },
+      "timeValid": true,
+      "neutralSite": false,
+      "previewAvailable": false,
+      "recapAvailable": false,
+      "boxscoreAvailable": true,
+      "lineupAvailable": false,
+      "gamecastAvailable": false,
+      "playByPlayAvailable": false,
+      "conversationAvailable": true,
+      "commentaryAvailable": false,
+      "pickcenterAvailable": false,
+      "summaryAvailable": true,
+      "liveAvailable": false,
+      "ticketsAvailable": false,
+      "shotChartAvailable": false,
+      "timeoutsAvailable": false,
+      "possessionArrowAvailable": false,
+      "onWatchESPN": true,
+      "recent": false,
+      "bracketAvailable": false,
+      "wallclockAvailable": false,
+      "highlightsAvailable": false,
+      "marquee": false,
+      "gameSource": {
+        "id": "2",
+        "description": "feed",
+        "state": "full"
+      },
+      "boxscoreSource": {
+        "id": "0",
+        "description": "none",
+        "state": "none"
+      },
+      "playByPlaySource": {
+        "id": "0",
+        "description": "none",
+        "state": "none"
+      },
+      "linescoreSource": {
+        "id": "2",
+        "description": "feed",
+        "state": "full"
+      },
+      "statsSource": {
+        "id": "0",
+        "description": "none",
+        "state": "none"
+      },
+      "venue": {
+        "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/venues/6176?lang=en&region=us",
+        "id": "6176",
+        "guid": "08fe13ed-19a1-3a27-a881-ac68e83f363f",
+        "fullName": "Meta APEX",
+        "address": {
+          "city": "Las Vegas",
+          "state": "NV",
+          "country": "USA"
+        },
+        "grass": false,
+        "indoor": true
+      },
+      "competitors": [
+        {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401738373/competitors/4691323?lang=en&region=us",
+          "id": "4691323",
+          "uid": "s:3301~a:4691323",
+          "type": "athlete",
+          "order": 2,
+          "winner": true,
+          "athlete": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/mma/athletes/4691323?lang=en&region=us"
+          },
+          "linescores": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401738373/competitors/4691323/linescores?lang=en&region=us"
+          },
+          "statistics": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401738373/competitors/4691323/statistics?lang=en&region=us"
+          },
+          "record": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/mma/athletes/4691323/records?lang=en&region=us"
+          }
+        },
+        {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401738373/competitors/5149440?lang=en&region=us",
+          "id": "5149440",
+          "uid": "s:3301~a:5149440",
+          "type": "athlete",
+          "order": 1,
+          "winner": false,
+          "athlete": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/mma/athletes/5149440?lang=en&region=us"
+          },
+          "linescores": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401738373/competitors/5149440/linescores?lang=en&region=us"
+          },
+          "statistics": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401738373/competitors/5149440/statistics?lang=en&region=us"
+          },
+          "record": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/mma/athletes/5149440/records?lang=en&region=us"
+          }
+        }
+      ],
+      "status": {
+        "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401738373/status?lang=en&region=us"
+      },
+      "odds": {
+        "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401738373/odds?lang=en&region=us"
+      },
+      "broadcasts": {
+        "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401738373/broadcasts?lang=en&region=us"
+      },
+      "officials": {
+        "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401738373/officials?lang=en&region=us"
+      },
+      "links": [
+        {
+          "language": "en-US",
+          "rel": [
+            "summary",
+            "desktop",
+            "competition"
+          ],
+          "href": "https://www.espn.com/mma/fightcenter/_/id/600051441/league/ufc/fightId/401738373",
+          "text": "Fightcenter",
+          "shortText": "FightCenter",
+          "isExternal": false,
+          "isPremium": false
+        }
+      ],
+      "format": {
+        "regulation": {
+          "periods": 3,
+          "displayName": "Round",
+          "slug": "round",
+          "clock": 300.0
+        }
+      },
+      "matchNumber": 12,
+      "cardSegment": {
+        "id": "174",
+        "description": "Prelims",
+        "name": "prelims1"
+      }
+    },
+    {
+      "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401738377?lang=en&region=us",
+      "id": "401738377",
+      "guid": "1d4e366f-ad2c-3674-9a79-f3dc68d27d35",
+      "uid": "s:3301~l:3321~e:600051441~c:401738377",
+      "description": "3 Rnd (5-5-5)",
+      "date": "2025-01-11T21:00Z",
+      "endDate": "2025-01-11T21:00Z",
+      "lastUpdated": "2026-03-19T16:14Z",
+      "type": {
+        "id": "1007",
+        "text": "Women's Flyweight",
+        "abbreviation": "W Flyweight"
+      },
+      "timeValid": true,
+      "neutralSite": false,
+      "previewAvailable": false,
+      "recapAvailable": false,
+      "boxscoreAvailable": true,
+      "lineupAvailable": false,
+      "gamecastAvailable": false,
+      "playByPlayAvailable": false,
+      "conversationAvailable": true,
+      "commentaryAvailable": false,
+      "pickcenterAvailable": false,
+      "summaryAvailable": true,
+      "liveAvailable": false,
+      "ticketsAvailable": false,
+      "shotChartAvailable": false,
+      "timeoutsAvailable": false,
+      "possessionArrowAvailable": false,
+      "onWatchESPN": true,
+      "recent": false,
+      "bracketAvailable": false,
+      "wallclockAvailable": false,
+      "highlightsAvailable": false,
+      "marquee": false,
+      "gameSource": {
+        "id": "2",
+        "description": "feed",
+        "state": "full"
+      },
+      "boxscoreSource": {
+        "id": "0",
+        "description": "none",
+        "state": "none"
+      },
+      "playByPlaySource": {
+        "id": "0",
+        "description": "none",
+        "state": "none"
+      },
+      "linescoreSource": {
+        "id": "2",
+        "description": "feed",
+        "state": "full"
+      },
+      "statsSource": {
+        "id": "0",
+        "description": "none",
+        "state": "none"
+      },
+      "venue": {
+        "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/venues/6176?lang=en&region=us",
+        "id": "6176",
+        "guid": "08fe13ed-19a1-3a27-a881-ac68e83f363f",
+        "fullName": "Meta APEX",
+        "address": {
+          "city": "Las Vegas",
+          "state": "NV",
+          "country": "USA"
+        },
+        "grass": false,
+        "indoor": true
+      },
+      "competitors": [
+        {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401738377/competitors/4239113?lang=en&region=us",
+          "id": "4239113",
+          "uid": "s:3301~a:4239113",
+          "type": "athlete",
+          "order": 2,
+          "winner": false,
+          "athlete": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/mma/athletes/4239113?lang=en&region=us"
+          },
+          "linescores": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401738377/competitors/4239113/linescores?lang=en&region=us"
+          },
+          "statistics": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401738377/competitors/4239113/statistics?lang=en&region=us"
+          },
+          "record": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/mma/athletes/4239113/records?lang=en&region=us"
+          }
+        },
+        {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401738377/competitors/5149147?lang=en&region=us",
+          "id": "5149147",
+          "uid": "s:3301~a:5149147",
+          "type": "athlete",
+          "order": 1,
+          "winner": true,
+          "athlete": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/mma/athletes/5149147?lang=en&region=us"
+          },
+          "linescores": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401738377/competitors/5149147/linescores?lang=en&region=us"
+          },
+          "statistics": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401738377/competitors/5149147/statistics?lang=en&region=us"
+          },
+          "record": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/mma/athletes/5149147/records?lang=en&region=us"
+          }
+        }
+      ],
+      "status": {
+        "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401738377/status?lang=en&region=us"
+      },
+      "odds": {
+        "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401738377/odds?lang=en&region=us"
+      },
+      "broadcasts": {
+        "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401738377/broadcasts?lang=en&region=us"
+      },
+      "officials": {
+        "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401738377/officials?lang=en&region=us"
+      },
+      "links": [
+        {
+          "language": "en-US",
+          "rel": [
+            "summary",
+            "desktop",
+            "competition"
+          ],
+          "href": "https://www.espn.com/mma/fightcenter/_/id/600051441/league/ufc/fightId/401738377",
+          "text": "Fightcenter",
+          "shortText": "FightCenter",
+          "isExternal": false,
+          "isPremium": false
+        }
+      ],
+      "format": {
+        "regulation": {
+          "periods": 3,
+          "displayName": "Round",
+          "slug": "round",
+          "clock": 300.0
+        }
+      },
+      "matchNumber": 11,
+      "cardSegment": {
+        "id": "174",
+        "description": "Prelims",
+        "name": "prelims1"
+      }
+    },
+    {
+      "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401744280?lang=en&region=us",
+      "id": "401744280",
+      "guid": "cb1b7eab-f306-3d0b-a9f0-f6cef1f38e97",
+      "uid": "s:3301~l:3321~e:600051441~c:401744280",
+      "description": "3 Rnd (5-5-5)",
+      "date": "2025-01-11T21:00Z",
+      "endDate": "2025-01-11T21:00Z",
+      "lastUpdated": "2026-03-19T16:14Z",
+      "type": {
+        "id": "969",
+        "text": "Welterweight",
+        "abbreviation": "Welterweight"
+      },
+      "timeValid": true,
+      "neutralSite": false,
+      "previewAvailable": false,
+      "recapAvailable": false,
+      "boxscoreAvailable": true,
+      "lineupAvailable": false,
+      "gamecastAvailable": false,
+      "playByPlayAvailable": false,
+      "conversationAvailable": true,
+      "commentaryAvailable": false,
+      "pickcenterAvailable": false,
+      "summaryAvailable": true,
+      "liveAvailable": false,
+      "ticketsAvailable": false,
+      "shotChartAvailable": false,
+      "timeoutsAvailable": false,
+      "possessionArrowAvailable": false,
+      "onWatchESPN": true,
+      "recent": false,
+      "bracketAvailable": false,
+      "wallclockAvailable": false,
+      "highlightsAvailable": false,
+      "marquee": false,
+      "gameSource": {
+        "id": "2",
+        "description": "feed",
+        "state": "full"
+      },
+      "boxscoreSource": {
+        "id": "0",
+        "description": "none",
+        "state": "none"
+      },
+      "playByPlaySource": {
+        "id": "0",
+        "description": "none",
+        "state": "none"
+      },
+      "linescoreSource": {
+        "id": "2",
+        "description": "feed",
+        "state": "full"
+      },
+      "statsSource": {
+        "id": "0",
+        "description": "none",
+        "state": "none"
+      },
+      "venue": {
+        "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/venues/6176?lang=en&region=us",
+        "id": "6176",
+        "guid": "08fe13ed-19a1-3a27-a881-ac68e83f363f",
+        "fullName": "Meta APEX",
+        "address": {
+          "city": "Las Vegas",
+          "state": "NV",
+          "country": "USA"
+        },
+        "grass": false,
+        "indoor": true
+      },
+      "competitors": [
+        {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401744280/competitors/4038105?lang=en&region=us",
+          "id": "4038105",
+          "uid": "s:3301~a:4038105",
+          "type": "athlete",
+          "order": 1,
+          "winner": false,
+          "athlete": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/mma/athletes/4038105?lang=en&region=us"
+          },
+          "statistics": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401744280/competitors/4038105/statistics?lang=en&region=us"
+          },
+          "record": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/mma/athletes/4038105/records?lang=en&region=us"
+          }
+        },
+        {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401744280/competitors/5149961?lang=en&region=us",
+          "id": "5149961",
+          "uid": "s:3301~a:5149961",
+          "type": "athlete",
+          "order": 2,
+          "winner": true,
+          "athlete": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/mma/athletes/5149961?lang=en&region=us"
+          },
+          "statistics": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401744280/competitors/5149961/statistics?lang=en&region=us"
+          },
+          "record": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/mma/athletes/5149961/records?lang=en&region=us"
+          }
+        }
+      ],
+      "status": {
+        "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401744280/status?lang=en&region=us"
+      },
+      "odds": {
+        "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401744280/odds?lang=en&region=us"
+      },
+      "broadcasts": {
+        "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401744280/broadcasts?lang=en&region=us"
+      },
+      "officials": {
+        "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401744280/officials?lang=en&region=us"
+      },
+      "links": [
+        {
+          "language": "en-US",
+          "rel": [
+            "summary",
+            "desktop",
+            "competition"
+          ],
+          "href": "https://www.espn.com/mma/fightcenter/_/id/600051441/league/ufc/fightId/401744280",
+          "text": "Fightcenter",
+          "shortText": "FightCenter",
+          "isExternal": false,
+          "isPremium": false
+        }
+      ],
+      "format": {
+        "regulation": {
+          "periods": 3,
+          "displayName": "Round",
+          "slug": "round",
+          "clock": 300.0
+        }
+      },
+      "matchNumber": 10,
+      "cardSegment": {
+        "id": "174",
+        "description": "Prelims",
+        "name": "prelims1"
+      }
+    },
+    {
+      "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401738372?lang=en&region=us",
+      "id": "401738372",
+      "guid": "b28effe9-f573-37f9-bd1a-6828bf549e0d",
+      "uid": "s:3301~l:3321~e:600051441~c:401738372",
+      "description": "3 Rnd (5-5-5)",
+      "date": "2025-01-11T21:00Z",
+      "endDate": "2025-01-11T21:00Z",
+      "lastUpdated": "2026-03-19T16:14Z",
+      "type": {
+        "id": "986",
+        "text": "Lightweight",
+        "abbreviation": "Lightweight"
+      },
+      "timeValid": true,
+      "neutralSite": false,
+      "previewAvailable": false,
+      "recapAvailable": false,
+      "boxscoreAvailable": true,
+      "lineupAvailable": false,
+      "gamecastAvailable": false,
+      "playByPlayAvailable": false,
+      "conversationAvailable": true,
+      "commentaryAvailable": false,
+      "pickcenterAvailable": false,
+      "summaryAvailable": true,
+      "liveAvailable": false,
+      "ticketsAvailable": false,
+      "shotChartAvailable": false,
+      "timeoutsAvailable": false,
+      "possessionArrowAvailable": false,
+      "onWatchESPN": true,
+      "recent": false,
+      "bracketAvailable": false,
+      "wallclockAvailable": false,
+      "highlightsAvailable": false,
+      "marquee": false,
+      "gameSource": {
+        "id": "2",
+        "description": "feed",
+        "state": "full"
+      },
+      "boxscoreSource": {
+        "id": "0",
+        "description": "none",
+        "state": "none"
+      },
+      "playByPlaySource": {
+        "id": "0",
+        "description": "none",
+        "state": "none"
+      },
+      "linescoreSource": {
+        "id": "2",
+        "description": "feed",
+        "state": "full"
+      },
+      "statsSource": {
+        "id": "0",
+        "description": "none",
+        "state": "none"
+      },
+      "venue": {
+        "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/venues/6176?lang=en&region=us",
+        "id": "6176",
+        "guid": "08fe13ed-19a1-3a27-a881-ac68e83f363f",
+        "fullName": "Meta APEX",
+        "address": {
+          "city": "Las Vegas",
+          "state": "NV",
+          "country": "USA"
+        },
+        "grass": false,
+        "indoor": true
+      },
+      "competitors": [
+        {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401738372/competitors/3955778?lang=en&region=us",
+          "id": "3955778",
+          "uid": "s:3301~a:3955778",
+          "type": "athlete",
+          "order": 1,
+          "winner": true,
+          "athlete": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/mma/athletes/3955778?lang=en&region=us"
+          },
+          "linescores": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401738372/competitors/3955778/linescores?lang=en&region=us"
+          },
+          "statistics": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401738372/competitors/3955778/statistics?lang=en&region=us"
+          },
+          "record": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/mma/athletes/3955778/records?lang=en&region=us"
+          }
+        },
+        {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401738372/competitors/4294378?lang=en&region=us",
+          "id": "4294378",
+          "uid": "s:3301~a:4294378",
+          "type": "athlete",
+          "order": 2,
+          "winner": false,
+          "athlete": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/mma/athletes/4294378?lang=en&region=us"
+          },
+          "linescores": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401738372/competitors/4294378/linescores?lang=en&region=us"
+          },
+          "statistics": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401738372/competitors/4294378/statistics?lang=en&region=us"
+          },
+          "record": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/mma/athletes/4294378/records?lang=en&region=us"
+          }
+        }
+      ],
+      "status": {
+        "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401738372/status?lang=en&region=us"
+      },
+      "odds": {
+        "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401738372/odds?lang=en&region=us"
+      },
+      "broadcasts": {
+        "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401738372/broadcasts?lang=en&region=us"
+      },
+      "officials": {
+        "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401738372/officials?lang=en&region=us"
+      },
+      "links": [
+        {
+          "language": "en-US",
+          "rel": [
+            "summary",
+            "desktop",
+            "competition"
+          ],
+          "href": "https://www.espn.com/mma/fightcenter/_/id/600051441/league/ufc/fightId/401738372",
+          "text": "Fightcenter",
+          "shortText": "FightCenter",
+          "isExternal": false,
+          "isPremium": false
+        }
+      ],
+      "format": {
+        "regulation": {
+          "periods": 3,
+          "displayName": "Round",
+          "slug": "round",
+          "clock": 300.0
+        }
+      },
+      "matchNumber": 9,
+      "cardSegment": {
+        "id": "174",
+        "description": "Prelims",
+        "name": "prelims1"
+      }
+    },
+    {
+      "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401738371?lang=en&region=us",
+      "id": "401738371",
+      "guid": "087fdeb7-ccc8-3a84-94e3-be0d5d2eed08",
+      "uid": "s:3301~l:3321~e:600051441~c:401738371",
+      "description": "3 Rnd (5-5-5)",
+      "date": "2025-01-11T21:00Z",
+      "endDate": "2025-01-11T21:00Z",
+      "lastUpdated": "2026-03-19T16:14Z",
+      "type": {
+        "id": "972",
+        "text": "Middleweight",
+        "abbreviation": "Middleweight"
+      },
+      "timeValid": true,
+      "neutralSite": false,
+      "previewAvailable": false,
+      "recapAvailable": false,
+      "boxscoreAvailable": true,
+      "lineupAvailable": false,
+      "gamecastAvailable": false,
+      "playByPlayAvailable": false,
+      "conversationAvailable": true,
+      "commentaryAvailable": false,
+      "pickcenterAvailable": false,
+      "summaryAvailable": true,
+      "liveAvailable": false,
+      "ticketsAvailable": false,
+      "shotChartAvailable": false,
+      "timeoutsAvailable": false,
+      "possessionArrowAvailable": false,
+      "onWatchESPN": true,
+      "recent": false,
+      "bracketAvailable": false,
+      "wallclockAvailable": false,
+      "highlightsAvailable": false,
+      "marquee": false,
+      "gameSource": {
+        "id": "2",
+        "description": "feed",
+        "state": "full"
+      },
+      "boxscoreSource": {
+        "id": "0",
+        "description": "none",
+        "state": "none"
+      },
+      "playByPlaySource": {
+        "id": "0",
+        "description": "none",
+        "state": "none"
+      },
+      "linescoreSource": {
+        "id": "2",
+        "description": "feed",
+        "state": "full"
+      },
+      "statsSource": {
+        "id": "0",
+        "description": "none",
+        "state": "none"
+      },
+      "venue": {
+        "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/venues/6176?lang=en&region=us",
+        "id": "6176",
+        "guid": "08fe13ed-19a1-3a27-a881-ac68e83f363f",
+        "fullName": "Meta APEX",
+        "address": {
+          "city": "Las Vegas",
+          "state": "NV",
+          "country": "USA"
+        },
+        "grass": false,
+        "indoor": true
+      },
+      "competitors": [
+        {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401738371/competitors/4873642?lang=en&region=us",
+          "id": "4873642",
+          "uid": "s:3301~a:4873642",
+          "type": "athlete",
+          "order": 2,
+          "winner": false,
+          "athlete": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/mma/athletes/4873642?lang=en&region=us"
+          },
+          "statistics": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401738371/competitors/4873642/statistics?lang=en&region=us"
+          },
+          "record": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/mma/athletes/4873642/records?lang=en&region=us"
+          }
+        },
+        {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401738371/competitors/5138111?lang=en&region=us",
+          "id": "5138111",
+          "uid": "s:3301~a:5138111",
+          "type": "athlete",
+          "order": 1,
+          "winner": true,
+          "athlete": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/mma/athletes/5138111?lang=en&region=us"
+          },
+          "statistics": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401738371/competitors/5138111/statistics?lang=en&region=us"
+          },
+          "record": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/mma/athletes/5138111/records?lang=en&region=us"
+          }
+        }
+      ],
+      "status": {
+        "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401738371/status?lang=en&region=us"
+      },
+      "odds": {
+        "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401738371/odds?lang=en&region=us"
+      },
+      "broadcasts": {
+        "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401738371/broadcasts?lang=en&region=us"
+      },
+      "officials": {
+        "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401738371/officials?lang=en&region=us"
+      },
+      "links": [
+        {
+          "language": "en-US",
+          "rel": [
+            "summary",
+            "desktop",
+            "competition"
+          ],
+          "href": "https://www.espn.com/mma/fightcenter/_/id/600051441/league/ufc/fightId/401738371",
+          "text": "Fightcenter",
+          "shortText": "FightCenter",
+          "isExternal": false,
+          "isPremium": false
+        }
+      ],
+      "format": {
+        "regulation": {
+          "periods": 3,
+          "displayName": "Round",
+          "slug": "round",
+          "clock": 300.0
+        }
+      },
+      "matchNumber": 8,
+      "cardSegment": {
+        "id": "174",
+        "description": "Prelims",
+        "name": "prelims1"
+      }
+    },
+    {
+      "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401738375?lang=en&region=us",
+      "id": "401738375",
+      "guid": "8cb45a5b-6021-3e35-9f76-956dfa40687a",
+      "uid": "s:3301~l:3321~e:600051441~c:401738375",
+      "description": "3 Rnd (5-5-5)",
+      "date": "2025-01-11T21:00Z",
+      "endDate": "2025-01-11T21:00Z",
+      "lastUpdated": "2026-03-19T16:14Z",
+      "type": {
+        "id": "956",
+        "text": "Flyweight",
+        "abbreviation": "Flyweight"
+      },
+      "timeValid": true,
+      "neutralSite": false,
+      "previewAvailable": false,
+      "recapAvailable": false,
+      "boxscoreAvailable": true,
+      "lineupAvailable": false,
+      "gamecastAvailable": false,
+      "playByPlayAvailable": false,
+      "conversationAvailable": true,
+      "commentaryAvailable": false,
+      "pickcenterAvailable": false,
+      "summaryAvailable": true,
+      "liveAvailable": false,
+      "ticketsAvailable": false,
+      "shotChartAvailable": false,
+      "timeoutsAvailable": false,
+      "possessionArrowAvailable": false,
+      "onWatchESPN": true,
+      "recent": false,
+      "bracketAvailable": false,
+      "wallclockAvailable": false,
+      "highlightsAvailable": false,
+      "marquee": false,
+      "gameSource": {
+        "id": "2",
+        "description": "feed",
+        "state": "full"
+      },
+      "boxscoreSource": {
+        "id": "0",
+        "description": "none",
+        "state": "none"
+      },
+      "playByPlaySource": {
+        "id": "0",
+        "description": "none",
+        "state": "none"
+      },
+      "linescoreSource": {
+        "id": "2",
+        "description": "feed",
+        "state": "full"
+      },
+      "statsSource": {
+        "id": "0",
+        "description": "none",
+        "state": "none"
+      },
+      "venue": {
+        "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/venues/6176?lang=en&region=us",
+        "id": "6176",
+        "guid": "08fe13ed-19a1-3a27-a881-ac68e83f363f",
+        "fullName": "Meta APEX",
+        "address": {
+          "city": "Las Vegas",
+          "state": "NV",
+          "country": "USA"
+        },
+        "grass": false,
+        "indoor": true
+      },
+      "competitors": [
+        {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401738375/competitors/4360028?lang=en&region=us",
+          "id": "4360028",
+          "uid": "s:3301~a:4360028",
+          "type": "athlete",
+          "order": 1,
+          "winner": false,
+          "athlete": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/mma/athletes/4360028?lang=en&region=us"
+          },
+          "statistics": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401738375/competitors/4360028/statistics?lang=en&region=us"
+          },
+          "record": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/mma/athletes/4360028/records?lang=en&region=us"
+          }
+        },
+        {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401738375/competitors/4916248?lang=en&region=us",
+          "id": "4916248",
+          "uid": "s:3301~a:4916248",
+          "type": "athlete",
+          "order": 2,
+          "winner": true,
+          "athlete": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/mma/athletes/4916248?lang=en&region=us"
+          },
+          "statistics": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401738375/competitors/4916248/statistics?lang=en&region=us"
+          },
+          "record": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/mma/athletes/4916248/records?lang=en&region=us"
+          }
+        }
+      ],
+      "status": {
+        "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401738375/status?lang=en&region=us"
+      },
+      "odds": {
+        "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401738375/odds?lang=en&region=us"
+      },
+      "broadcasts": {
+        "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401738375/broadcasts?lang=en&region=us"
+      },
+      "officials": {
+        "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401738375/officials?lang=en&region=us"
+      },
+      "links": [
+        {
+          "language": "en-US",
+          "rel": [
+            "summary",
+            "desktop",
+            "competition"
+          ],
+          "href": "https://www.espn.com/mma/fightcenter/_/id/600051441/league/ufc/fightId/401738375",
+          "text": "Fightcenter",
+          "shortText": "FightCenter",
+          "isExternal": false,
+          "isPremium": false
+        }
+      ],
+      "format": {
+        "regulation": {
+          "periods": 3,
+          "displayName": "Round",
+          "slug": "round",
+          "clock": 300.0
+        }
+      },
+      "matchNumber": 7,
+      "cardSegment": {
+        "id": "174",
+        "description": "Prelims",
+        "name": "prelims1"
+      }
+    },
+    {
+      "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401738374?lang=en&region=us",
+      "id": "401738374",
+      "guid": "24095c43-dab5-3f21-babe-ee910edd603b",
+      "uid": "s:3301~l:3321~e:600051441~c:401738374",
+      "description": "3 Rnd (5-5-5)",
+      "date": "2025-01-12T00:00Z",
+      "endDate": "2025-01-12T00:00Z",
+      "lastUpdated": "2026-03-19T16:14Z",
+      "type": {
+        "id": "969",
+        "text": "Welterweight",
+        "abbreviation": "Welterweight"
+      },
+      "timeValid": true,
+      "neutralSite": false,
+      "previewAvailable": false,
+      "recapAvailable": false,
+      "boxscoreAvailable": true,
+      "lineupAvailable": false,
+      "gamecastAvailable": false,
+      "playByPlayAvailable": false,
+      "conversationAvailable": true,
+      "commentaryAvailable": false,
+      "pickcenterAvailable": false,
+      "summaryAvailable": true,
+      "liveAvailable": false,
+      "ticketsAvailable": false,
+      "shotChartAvailable": false,
+      "timeoutsAvailable": false,
+      "possessionArrowAvailable": false,
+      "onWatchESPN": true,
+      "recent": false,
+      "bracketAvailable": false,
+      "wallclockAvailable": false,
+      "highlightsAvailable": false,
+      "marquee": false,
+      "gameSource": {
+        "id": "2",
+        "description": "feed",
+        "state": "full"
+      },
+      "boxscoreSource": {
+        "id": "0",
+        "description": "none",
+        "state": "none"
+      },
+      "playByPlaySource": {
+        "id": "0",
+        "description": "none",
+        "state": "none"
+      },
+      "linescoreSource": {
+        "id": "2",
+        "description": "feed",
+        "state": "full"
+      },
+      "statsSource": {
+        "id": "0",
+        "description": "none",
+        "state": "none"
+      },
+      "venue": {
+        "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/venues/6176?lang=en&region=us",
+        "id": "6176",
+        "guid": "08fe13ed-19a1-3a27-a881-ac68e83f363f",
+        "fullName": "Meta APEX",
+        "address": {
+          "city": "Las Vegas",
+          "state": "NV",
+          "country": "USA"
+        },
+        "grass": false,
+        "indoor": true
+      },
+      "competitors": [
+        {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401738374/competitors/4423214?lang=en&region=us",
+          "id": "4423214",
+          "uid": "s:3301~a:4423214",
+          "type": "athlete",
+          "order": 1,
+          "winner": true,
+          "athlete": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/mma/athletes/4423214?lang=en&region=us"
+          },
+          "statistics": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401738374/competitors/4423214/statistics?lang=en&region=us"
+          },
+          "record": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/mma/athletes/4423214/records?lang=en&region=us"
+          }
+        },
+        {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401738374/competitors/4685870?lang=en&region=us",
+          "id": "4685870",
+          "uid": "s:3301~a:4685870",
+          "type": "athlete",
+          "order": 2,
+          "winner": false,
+          "athlete": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/mma/athletes/4685870?lang=en&region=us"
+          },
+          "statistics": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401738374/competitors/4685870/statistics?lang=en&region=us"
+          },
+          "record": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/mma/athletes/4685870/records?lang=en&region=us"
+          }
+        }
+      ],
+      "status": {
+        "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401738374/status?lang=en&region=us"
+      },
+      "odds": {
+        "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401738374/odds?lang=en&region=us"
+      },
+      "broadcasts": {
+        "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401738374/broadcasts?lang=en&region=us"
+      },
+      "officials": {
+        "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401738374/officials?lang=en&region=us"
+      },
+      "links": [
+        {
+          "language": "en-US",
+          "rel": [
+            "summary",
+            "desktop",
+            "competition"
+          ],
+          "href": "https://www.espn.com/mma/fightcenter/_/id/600051441/league/ufc/fightId/401738374",
+          "text": "Fightcenter",
+          "shortText": "FightCenter",
+          "isExternal": false,
+          "isPremium": false
+        }
+      ],
+      "format": {
+        "regulation": {
+          "periods": 3,
+          "displayName": "Round",
+          "slug": "round",
+          "clock": 300.0
+        }
+      },
+      "matchNumber": 6,
+      "cardSegment": {
+        "id": "173",
+        "description": "Main Card",
+        "name": "main"
+      }
+    },
+    {
+      "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401735188?lang=en&region=us",
+      "id": "401735188",
+      "guid": "e06b4eaf-e22f-385f-b530-d0d982c95f9a",
+      "uid": "s:3301~l:3321~e:600051441~c:401735188",
+      "description": "3 Rnd (5-5-5)",
+      "date": "2025-01-12T00:00Z",
+      "endDate": "2025-01-12T00:00Z",
+      "lastUpdated": "2026-03-19T16:14Z",
+      "type": {
+        "id": "999",
+        "text": "Featherweight",
+        "abbreviation": "Featherweight"
+      },
+      "timeValid": true,
+      "neutralSite": false,
+      "previewAvailable": false,
+      "recapAvailable": false,
+      "boxscoreAvailable": true,
+      "lineupAvailable": false,
+      "gamecastAvailable": false,
+      "playByPlayAvailable": false,
+      "conversationAvailable": true,
+      "commentaryAvailable": false,
+      "pickcenterAvailable": false,
+      "summaryAvailable": true,
+      "liveAvailable": false,
+      "ticketsAvailable": false,
+      "shotChartAvailable": false,
+      "timeoutsAvailable": false,
+      "possessionArrowAvailable": false,
+      "onWatchESPN": true,
+      "recent": false,
+      "bracketAvailable": false,
+      "wallclockAvailable": false,
+      "highlightsAvailable": false,
+      "marquee": false,
+      "gameSource": {
+        "id": "2",
+        "description": "feed",
+        "state": "full"
+      },
+      "boxscoreSource": {
+        "id": "0",
+        "description": "none",
+        "state": "none"
+      },
+      "playByPlaySource": {
+        "id": "0",
+        "description": "none",
+        "state": "none"
+      },
+      "linescoreSource": {
+        "id": "2",
+        "description": "feed",
+        "state": "full"
+      },
+      "statsSource": {
+        "id": "0",
+        "description": "none",
+        "state": "none"
+      },
+      "venue": {
+        "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/venues/6176?lang=en&region=us",
+        "id": "6176",
+        "guid": "08fe13ed-19a1-3a27-a881-ac68e83f363f",
+        "fullName": "Meta APEX",
+        "address": {
+          "city": "Las Vegas",
+          "state": "NV",
+          "country": "USA"
+        },
+        "grass": false,
+        "indoor": true
+      },
+      "competitors": [
+        {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401735188/competitors/4875511?lang=en&region=us",
+          "id": "4875511",
+          "uid": "s:3301~a:4875511",
+          "type": "athlete",
+          "order": 1,
+          "winner": true,
+          "athlete": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/mma/athletes/4875511?lang=en&region=us"
+          },
+          "linescores": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401735188/competitors/4875511/linescores?lang=en&region=us"
+          },
+          "statistics": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401735188/competitors/4875511/statistics?lang=en&region=us"
+          },
+          "record": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/mma/athletes/4875511/records?lang=en&region=us"
+          }
+        },
+        {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401735188/competitors/5120304?lang=en&region=us",
+          "id": "5120304",
+          "uid": "s:3301~a:5120304",
+          "type": "athlete",
+          "order": 2,
+          "winner": false,
+          "athlete": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/mma/athletes/5120304?lang=en&region=us"
+          },
+          "linescores": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401735188/competitors/5120304/linescores?lang=en&region=us"
+          },
+          "statistics": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401735188/competitors/5120304/statistics?lang=en&region=us"
+          },
+          "record": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/mma/athletes/5120304/records?lang=en&region=us"
+          }
+        }
+      ],
+      "status": {
+        "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401735188/status?lang=en&region=us"
+      },
+      "odds": {
+        "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401735188/odds?lang=en&region=us"
+      },
+      "broadcasts": {
+        "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401735188/broadcasts?lang=en&region=us"
+      },
+      "officials": {
+        "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401735188/officials?lang=en&region=us"
+      },
+      "links": [
+        {
+          "language": "en-US",
+          "rel": [
+            "summary",
+            "desktop",
+            "competition"
+          ],
+          "href": "https://www.espn.com/mma/fightcenter/_/id/600051441/league/ufc/fightId/401735188",
+          "text": "Fightcenter",
+          "shortText": "FightCenter",
+          "isExternal": false,
+          "isPremium": false
+        }
+      ],
+      "format": {
+        "regulation": {
+          "periods": 3,
+          "displayName": "Round",
+          "slug": "round",
+          "clock": 300.0
+        }
+      },
+      "matchNumber": 5,
+      "cardSegment": {
+        "id": "173",
+        "description": "Main Card",
+        "name": "main"
+      }
+    },
+    {
+      "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401738370?lang=en&region=us",
+      "id": "401738370",
+      "guid": "1fb7e444-f255-312d-93ef-c4f0ecffe032",
+      "uid": "s:3301~l:3321~e:600051441~c:401738370",
+      "description": "3 Rnd (5-5-5)",
+      "date": "2025-01-12T00:00Z",
+      "endDate": "2025-01-12T00:00Z",
+      "lastUpdated": "2026-03-19T16:14Z",
+      "type": {
+        "id": "972",
+        "text": "Middleweight",
+        "abbreviation": "Middleweight"
+      },
+      "timeValid": true,
+      "neutralSite": false,
+      "previewAvailable": false,
+      "recapAvailable": false,
+      "boxscoreAvailable": true,
+      "lineupAvailable": false,
+      "gamecastAvailable": false,
+      "playByPlayAvailable": false,
+      "conversationAvailable": true,
+      "commentaryAvailable": false,
+      "pickcenterAvailable": false,
+      "summaryAvailable": true,
+      "liveAvailable": false,
+      "ticketsAvailable": false,
+      "shotChartAvailable": false,
+      "timeoutsAvailable": false,
+      "possessionArrowAvailable": false,
+      "onWatchESPN": true,
+      "recent": false,
+      "bracketAvailable": false,
+      "wallclockAvailable": false,
+      "highlightsAvailable": false,
+      "marquee": false,
+      "gameSource": {
+        "id": "2",
+        "description": "feed",
+        "state": "full"
+      },
+      "boxscoreSource": {
+        "id": "0",
+        "description": "none",
+        "state": "none"
+      },
+      "playByPlaySource": {
+        "id": "0",
+        "description": "none",
+        "state": "none"
+      },
+      "linescoreSource": {
+        "id": "2",
+        "description": "feed",
+        "state": "full"
+      },
+      "statsSource": {
+        "id": "0",
+        "description": "none",
+        "state": "none"
+      },
+      "venue": {
+        "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/venues/6176?lang=en&region=us",
+        "id": "6176",
+        "guid": "08fe13ed-19a1-3a27-a881-ac68e83f363f",
+        "fullName": "Meta APEX",
+        "address": {
+          "city": "Las Vegas",
+          "state": "NV",
+          "country": "USA"
+        },
+        "grass": false,
+        "indoor": true
+      },
+      "competitors": [
+        {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401738370/competitors/2984770?lang=en&region=us",
+          "id": "2984770",
+          "uid": "s:3301~a:2984770",
+          "type": "athlete",
+          "order": 1,
+          "winner": false,
+          "athlete": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/mma/athletes/2984770?lang=en&region=us"
+          },
+          "statistics": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401738370/competitors/2984770/statistics?lang=en&region=us"
+          },
+          "record": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/mma/athletes/2984770/records?lang=en&region=us"
+          }
+        },
+        {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401738370/competitors/4300149?lang=en&region=us",
+          "id": "4300149",
+          "uid": "s:3301~a:4300149",
+          "type": "athlete",
+          "order": 2,
+          "winner": true,
+          "athlete": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/mma/athletes/4300149?lang=en&region=us"
+          },
+          "statistics": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401738370/competitors/4300149/statistics?lang=en&region=us"
+          },
+          "record": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/mma/athletes/4300149/records?lang=en&region=us"
+          }
+        }
+      ],
+      "status": {
+        "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401738370/status?lang=en&region=us"
+      },
+      "odds": {
+        "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401738370/odds?lang=en&region=us"
+      },
+      "broadcasts": {
+        "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401738370/broadcasts?lang=en&region=us"
+      },
+      "officials": {
+        "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401738370/officials?lang=en&region=us"
+      },
+      "links": [
+        {
+          "language": "en-US",
+          "rel": [
+            "summary",
+            "desktop",
+            "competition"
+          ],
+          "href": "https://www.espn.com/mma/fightcenter/_/id/600051441/league/ufc/fightId/401738370",
+          "text": "Fightcenter",
+          "shortText": "FightCenter",
+          "isExternal": false,
+          "isPremium": false
+        }
+      ],
+      "format": {
+        "regulation": {
+          "periods": 3,
+          "displayName": "Round",
+          "slug": "round",
+          "clock": 300.0
+        }
+      },
+      "matchNumber": 4,
+      "cardSegment": {
+        "id": "173",
+        "description": "Main Card",
+        "name": "main"
+      }
+    },
+    {
+      "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401735189?lang=en&region=us",
+      "id": "401735189",
+      "guid": "83daf840-87ef-3d86-857f-3cf3c6e05185",
+      "uid": "s:3301~l:3321~e:600051441~c:401735189",
+      "description": "3 Rnd (5-5-5)",
+      "date": "2025-01-12T00:00Z",
+      "endDate": "2025-01-12T00:00Z",
+      "lastUpdated": "2026-03-19T16:14Z",
+      "type": {
+        "id": "972",
+        "text": "Middleweight",
+        "abbreviation": "Middleweight"
+      },
+      "timeValid": true,
+      "neutralSite": false,
+      "previewAvailable": false,
+      "recapAvailable": false,
+      "boxscoreAvailable": true,
+      "lineupAvailable": false,
+      "gamecastAvailable": false,
+      "playByPlayAvailable": false,
+      "conversationAvailable": true,
+      "commentaryAvailable": false,
+      "pickcenterAvailable": false,
+      "summaryAvailable": true,
+      "liveAvailable": false,
+      "ticketsAvailable": false,
+      "shotChartAvailable": false,
+      "timeoutsAvailable": false,
+      "possessionArrowAvailable": false,
+      "onWatchESPN": true,
+      "recent": false,
+      "bracketAvailable": false,
+      "wallclockAvailable": false,
+      "highlightsAvailable": false,
+      "marquee": false,
+      "gameSource": {
+        "id": "2",
+        "description": "feed",
+        "state": "full"
+      },
+      "boxscoreSource": {
+        "id": "0",
+        "description": "none",
+        "state": "none"
+      },
+      "playByPlaySource": {
+        "id": "0",
+        "description": "none",
+        "state": "none"
+      },
+      "linescoreSource": {
+        "id": "2",
+        "description": "feed",
+        "state": "full"
+      },
+      "statsSource": {
+        "id": "0",
+        "description": "none",
+        "state": "none"
+      },
+      "venue": {
+        "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/venues/6176?lang=en&region=us",
+        "id": "6176",
+        "guid": "08fe13ed-19a1-3a27-a881-ac68e83f363f",
+        "fullName": "Meta APEX",
+        "address": {
+          "city": "Las Vegas",
+          "state": "NV",
+          "country": "USA"
+        },
+        "grass": false,
+        "indoor": true
+      },
+      "competitors": [
+        {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401735189/competitors/3926500?lang=en&region=us",
+          "id": "3926500",
+          "uid": "s:3301~a:3926500",
+          "type": "athlete",
+          "order": 2,
+          "winner": false,
+          "athlete": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/mma/athletes/3926500?lang=en&region=us"
+          },
+          "statistics": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401735189/competitors/3926500/statistics?lang=en&region=us"
+          },
+          "record": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/mma/athletes/3926500/records?lang=en&region=us"
+          }
+        },
+        {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401735189/competitors/5144068?lang=en&region=us",
+          "id": "5144068",
+          "uid": "s:3301~a:5144068",
+          "type": "athlete",
+          "order": 1,
+          "winner": true,
+          "athlete": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/mma/athletes/5144068?lang=en&region=us"
+          },
+          "statistics": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401735189/competitors/5144068/statistics?lang=en&region=us"
+          },
+          "record": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/mma/athletes/5144068/records?lang=en&region=us"
+          }
+        }
+      ],
+      "status": {
+        "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401735189/status?lang=en&region=us"
+      },
+      "odds": {
+        "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401735189/odds?lang=en&region=us"
+      },
+      "broadcasts": {
+        "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401735189/broadcasts?lang=en&region=us"
+      },
+      "officials": {
+        "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401735189/officials?lang=en&region=us"
+      },
+      "links": [
+        {
+          "language": "en-US",
+          "rel": [
+            "summary",
+            "desktop",
+            "competition"
+          ],
+          "href": "https://www.espn.com/mma/fightcenter/_/id/600051441/league/ufc/fightId/401735189",
+          "text": "Fightcenter",
+          "shortText": "FightCenter",
+          "isExternal": false,
+          "isPremium": false
+        }
+      ],
+      "format": {
+        "regulation": {
+          "periods": 3,
+          "displayName": "Round",
+          "slug": "round",
+          "clock": 300.0
+        }
+      },
+      "matchNumber": 3,
+      "cardSegment": {
+        "id": "173",
+        "description": "Main Card",
+        "name": "main"
+      }
+    },
+    {
+      "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401737957?lang=en&region=us",
+      "id": "401737957",
+      "guid": "5ef872ef-10b1-3219-8ae7-850a2c1311d4",
+      "uid": "s:3301~l:3321~e:600051441~c:401737957",
+      "description": "3 Rnd (5-5-5)",
+      "date": "2025-01-12T00:00Z",
+      "endDate": "2025-01-12T00:00Z",
+      "lastUpdated": "2026-03-19T16:14Z",
+      "type": {
+        "id": "969",
+        "text": "Welterweight",
+        "abbreviation": "Welterweight"
+      },
+      "timeValid": true,
+      "neutralSite": false,
+      "previewAvailable": false,
+      "recapAvailable": false,
+      "boxscoreAvailable": true,
+      "lineupAvailable": false,
+      "gamecastAvailable": false,
+      "playByPlayAvailable": false,
+      "conversationAvailable": true,
+      "commentaryAvailable": false,
+      "pickcenterAvailable": false,
+      "summaryAvailable": true,
+      "liveAvailable": false,
+      "ticketsAvailable": false,
+      "shotChartAvailable": false,
+      "timeoutsAvailable": false,
+      "possessionArrowAvailable": false,
+      "onWatchESPN": true,
+      "recent": false,
+      "bracketAvailable": false,
+      "wallclockAvailable": false,
+      "highlightsAvailable": false,
+      "marquee": false,
+      "gameSource": {
+        "id": "2",
+        "description": "feed",
+        "state": "full"
+      },
+      "boxscoreSource": {
+        "id": "0",
+        "description": "none",
+        "state": "none"
+      },
+      "playByPlaySource": {
+        "id": "0",
+        "description": "none",
+        "state": "none"
+      },
+      "linescoreSource": {
+        "id": "2",
+        "description": "feed",
+        "state": "full"
+      },
+      "statsSource": {
+        "id": "0",
+        "description": "none",
+        "state": "none"
+      },
+      "venue": {
+        "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/venues/6176?lang=en&region=us",
+        "id": "6176",
+        "guid": "08fe13ed-19a1-3a27-a881-ac68e83f363f",
+        "fullName": "Meta APEX",
+        "address": {
+          "city": "Las Vegas",
+          "state": "NV",
+          "country": "USA"
+        },
+        "grass": false,
+        "indoor": true
+      },
+      "competitors": [
+        {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401737957/competitors/3043484?lang=en&region=us",
+          "id": "3043484",
+          "uid": "s:3301~a:3043484",
+          "type": "athlete",
+          "order": 1,
+          "winner": true,
+          "athlete": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/mma/athletes/3043484?lang=en&region=us"
+          },
+          "statistics": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401737957/competitors/3043484/statistics?lang=en&region=us"
+          },
+          "record": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/mma/athletes/3043484/records?lang=en&region=us"
+          }
+        },
+        {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401737957/competitors/3901011?lang=en&region=us",
+          "id": "3901011",
+          "uid": "s:3301~a:3901011",
+          "type": "athlete",
+          "order": 2,
+          "winner": false,
+          "athlete": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/mma/athletes/3901011?lang=en&region=us"
+          },
+          "statistics": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401737957/competitors/3901011/statistics?lang=en&region=us"
+          },
+          "record": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/mma/athletes/3901011/records?lang=en&region=us"
+          }
+        }
+      ],
+      "status": {
+        "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401737957/status?lang=en&region=us"
+      },
+      "odds": {
+        "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401737957/odds?lang=en&region=us"
+      },
+      "broadcasts": {
+        "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401737957/broadcasts?lang=en&region=us"
+      },
+      "officials": {
+        "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401737957/officials?lang=en&region=us"
+      },
+      "links": [
+        {
+          "language": "en-US",
+          "rel": [
+            "summary",
+            "desktop",
+            "competition"
+          ],
+          "href": "https://www.espn.com/mma/fightcenter/_/id/600051441/league/ufc/fightId/401737957",
+          "text": "Fightcenter",
+          "shortText": "FightCenter",
+          "isExternal": false,
+          "isPremium": false
+        }
+      ],
+      "format": {
+        "regulation": {
+          "periods": 3,
+          "displayName": "Round",
+          "slug": "round",
+          "clock": 300.0
+        }
+      },
+      "matchNumber": 2,
+      "cardSegment": {
+        "id": "173",
+        "description": "Main Card",
+        "name": "main"
+      }
+    },
+    {
+      "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401734541?lang=en&region=us",
+      "id": "401734541",
+      "guid": "2bc1649a-7207-39e3-a082-974d65697ced",
+      "uid": "s:3301~l:3321~e:600051441~c:401734541",
+      "description": "5 Rnd (5-5-5-5-5)",
+      "date": "2025-01-12T00:00Z",
+      "endDate": "2025-01-12T00:00Z",
+      "lastUpdated": "2026-03-19T16:14Z",
+      "type": {
+        "id": "1006",
+        "text": "Women's Strawweight",
+        "abbreviation": "W Strawweight"
+      },
+      "timeValid": true,
+      "neutralSite": false,
+      "previewAvailable": false,
+      "recapAvailable": false,
+      "boxscoreAvailable": true,
+      "lineupAvailable": false,
+      "gamecastAvailable": false,
+      "playByPlayAvailable": false,
+      "conversationAvailable": true,
+      "commentaryAvailable": false,
+      "pickcenterAvailable": false,
+      "summaryAvailable": true,
+      "liveAvailable": false,
+      "ticketsAvailable": false,
+      "shotChartAvailable": false,
+      "timeoutsAvailable": false,
+      "possessionArrowAvailable": false,
+      "onWatchESPN": true,
+      "recent": false,
+      "bracketAvailable": false,
+      "wallclockAvailable": false,
+      "highlightsAvailable": false,
+      "marquee": false,
+      "gameSource": {
+        "id": "2",
+        "description": "feed",
+        "state": "full"
+      },
+      "boxscoreSource": {
+        "id": "0",
+        "description": "none",
+        "state": "none"
+      },
+      "playByPlaySource": {
+        "id": "0",
+        "description": "none",
+        "state": "none"
+      },
+      "linescoreSource": {
+        "id": "2",
+        "description": "feed",
+        "state": "full"
+      },
+      "statsSource": {
+        "id": "0",
+        "description": "none",
+        "state": "none"
+      },
+      "venue": {
+        "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/venues/6176?lang=en&region=us",
+        "id": "6176",
+        "guid": "08fe13ed-19a1-3a27-a881-ac68e83f363f",
+        "fullName": "Meta APEX",
+        "address": {
+          "city": "Las Vegas",
+          "state": "NV",
+          "country": "USA"
+        },
+        "grass": false,
+        "indoor": true
+      },
+      "competitors": [
+        {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401734541/competitors/4021217?lang=en&region=us",
+          "id": "4021217",
+          "uid": "s:3301~a:4021217",
+          "type": "athlete",
+          "order": 1,
+          "winner": true,
+          "athlete": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/mma/athletes/4021217?lang=en&region=us"
+          },
+          "statistics": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401734541/competitors/4021217/statistics?lang=en&region=us"
+          },
+          "record": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/mma/athletes/4021217/records?lang=en&region=us"
+          }
+        },
+        {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401734541/competitors/4221863?lang=en&region=us",
+          "id": "4221863",
+          "uid": "s:3301~a:4221863",
+          "type": "athlete",
+          "order": 2,
+          "winner": false,
+          "athlete": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/mma/athletes/4221863?lang=en&region=us"
+          },
+          "statistics": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401734541/competitors/4221863/statistics?lang=en&region=us"
+          },
+          "record": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/mma/athletes/4221863/records?lang=en&region=us"
+          }
+        }
+      ],
+      "status": {
+        "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401734541/status?lang=en&region=us"
+      },
+      "odds": {
+        "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401734541/odds?lang=en&region=us"
+      },
+      "broadcasts": {
+        "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401734541/broadcasts?lang=en&region=us"
+      },
+      "officials": {
+        "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600051441/competitions/401734541/officials?lang=en&region=us"
+      },
+      "links": [
+        {
+          "language": "en-US",
+          "rel": [
+            "summary",
+            "desktop",
+            "competition"
+          ],
+          "href": "https://www.espn.com/mma/fightcenter/_/id/600051441/league/ufc/fightId/401734541",
+          "text": "Fightcenter",
+          "shortText": "FightCenter",
+          "isExternal": false,
+          "isPremium": false
+        }
+      ],
+      "format": {
+        "regulation": {
+          "periods": 5,
+          "displayName": "Round",
+          "slug": "round",
+          "clock": 300.0
+        }
+      },
+      "matchNumber": 1,
+      "cardSegment": {
+        "id": "173",
+        "description": "Main Card",
+        "name": "main"
+      }
+    }
+  ],
+  "links": [
+    {
+      "language": "en-US",
+      "rel": [
+        "summary",
+        "desktop",
+        "event"
+      ],
+      "href": "https://www.espn.com/mma/fightcenter/_/id/600051441/league/ufc",
+      "text": "FightCenter",
+      "shortText": "FightCenter",
+      "isExternal": false,
+      "isPremium": false
+    },
+    {
+      "language": "en-US",
+      "rel": [
+        "summary",
+        "sportscenter",
+        "app",
+        "event"
+      ],
+      "href": "sportscenter://x-callback-url/showGame?url=https%3A%2F%2Fwww.espn.com%2Fmma%2Ffightcenter%2F_%2Fid%2F600051441%2Fleague%2Fufc%3Fmodifier%3Dwebview",
+      "text": "FightCenter",
+      "shortText": "FightCenter",
+      "isExternal": false,
+      "isPremium": false
+    }
+  ],
+  "venues": [
+    {
+      "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/venues/6176?lang=en&region=us"
+    }
+  ],
+  "league": {
+    "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc?lang=en&region=us"
+  },
+  "ticketsAvailable": false,
+  "status": {
+    "type": {
+      "id": "3",
+      "name": "STATUS_FINAL",
+      "state": "post",
+      "completed": true,
+      "description": "Final",
+      "detail": "Final",
+      "shortDetail": "Final"
+    }
+  }
+}

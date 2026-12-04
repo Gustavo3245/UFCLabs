@@ -1,0 +1,13 @@
+{
+  "$ref": "http://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/venues/6176?lang=en&region=us",
+  "id": "6176",
+  "guid": "08fe13ed-19a1-3a27-a881-ac68e83f363f",
+  "fullName": "Meta APEX",
+  "address": {
+    "city": "Las Vegas",
+    "state": "NV",
+    "country": "USA"
+  },
+  "grass": false,
+  "indoor": true
+}
