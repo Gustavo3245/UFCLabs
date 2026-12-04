@@ -2,6 +2,13 @@
 
 from __future__ import annotations
 
+from ufclabs.models.espn import (
+    RawEspnEvent,
+    RawEspnFight,
+    RawEspnFighter,
+    RawEspnFightStat,
+    RawEspnJudgeScorecard,
+)
 from ufclabs.models.ufcstats import (
     EventStatus,
     RawUfcStatsEvent,
@@ -13,6 +20,11 @@ from ufclabs.models.ufcstats import (
 
 __all__ = [
     "EventStatus",
+    "RawEspnEvent",
+    "RawEspnFight",
+    "RawEspnFightStat",
+    "RawEspnFighter",
+    "RawEspnJudgeScorecard",
     "RawUfcStatsEvent",
     "RawUfcStatsFight",
     "RawUfcStatsFighter",
