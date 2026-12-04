@@ -1,0 +1,80 @@
+version: 2
+
+sources:
+  - name: espn
+    description: "Fonte principal da Fase 1 coletada via ESPN MMA JSON API (camada raw)."
+    schema: raw
+    tables:
+      - name: espn_events
+        description: "Eventos do UFC concluídos (completed) e futuros (upcoming) desde 1993."
+        columns:
+          - name: event_id
+            description: "ID único do evento na ESPN MMA API."
+            data_tests:
+              - unique
+              - not_null
+          - name: status
+            data_tests:
+              - not_null
+              - accepted_values:
+                  arguments:
+                    values: ["completed", "upcoming"]
+
+      - name: espn_fighters
+        description: "Perfil físico, base, academia, cartel e nacionalidade dos lutadores."
+        columns:
+          - name: fighter_id
+            description: "ID único do atleta na ESPN MMA API."
+            data_tests:
+              - unique
+              - not_null
+          - name: full_name
+            data_tests:
+              - not_null
+
+      - name: espn_fights
+        description: "Lutas finalizadas e confrontos confirmados do próximo card."
+        columns:
+          - name: fight_id
+            description: "ID único da luta (competition) na ESPN MMA API."
+            data_tests:
+              - unique
+              - not_null
+          - name: event_id
+            data_tests:
+              - not_null
+          - name: fighter_a_id
+            data_tests:
+              - not_null
+          - name: fighter_b_id
+            data_tests:
+              - not_null
+          - name: status
+            data_tests:
+              - not_null
+              - accepted_values:
+                  arguments:
+                    values: ["completed", "upcoming"]
+
+      - name: espn_fight_stats
+        description: "Métricas técnicas de striking, grappling e tempo de controle por lutador/luta."
+        columns:
+          - name: fight_id
+            data_tests:
+              - not_null
+          - name: fighter_id
+            data_tests:
+              - not_null
+
+      - name: espn_judge_scorecards
+        description: "Pontuação final dos 3 juízes por lutador nas lutas encerradas por decisão."
+        columns:
+          - name: fight_id
+            data_tests:
+              - not_null
+          - name: fighter_id
+            data_tests:
+              - not_null
+          - name: official_id
+            data_tests:
+              - not_null
