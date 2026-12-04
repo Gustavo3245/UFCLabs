@@ -1,0 +1,175 @@
+name: Pipeline Semanal — Pós-Evento (Histórico e Marts)
+
+on:
+  schedule:
+    # 12:00 UTC de domingo = 09:00 BRT (pós-evento de sábado)
+    - cron: "0 12 * * 0"
+  workflow_dispatch:
+    inputs:
+      seasons:
+        description: "Temporada(s) separadas por espaço (ex.: '2026' ou '2025 2026'; vazio = ano atual)"
+        type: string
+        default: ""
+      limit:
+        description: "Limitar número máximo de eventos concluídos (opcional)"
+        type: string
+        default: ""
+      full_refresh:
+        description: "Reingerir eventos concluídos já salvos no banco"
+        type: boolean
+        default: false
+      dry_run:
+        description: "Coletar e validar sem gravar no PostgreSQL"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ufclabs-data-pipeline
+  cancel-in-progress: false
+
+jobs:
+  weekly-post-event:
+    name: Ingestão Incremental Pós-Evento + dbt build Completo
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      UFCLABS_LOG_LEVEL: INFO
+      UFCLABS_LOG_JSON: "true"
+      UFCLABS_SCRAPE_DELAY_SEC: "0.5"
+    steps:
+      - name: Checkout do repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar uv e Python 3.12
+        uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+          enable-cache: true
+
+      - name: Instalar dependências (lockfile congelado)
+        run: uv sync --frozen
+
+      - name: Validar secret DATABASE_URL e exportar variáveis dbt
+        if: ${{ inputs.dry_run != true }}
+        run: |
+          uv run python - <<'PY'
+          import os
+          from urllib.parse import parse_qs, unquote, urlparse
+
+          dsn = os.environ.get("DATABASE_URL", "").strip()
+          if not dsn:
+              raise SystemExit("Secret DATABASE_URL não configurado no repositório GitHub.")
+
+          parsed = urlparse(dsn)
+          if not parsed.hostname or not parsed.username or not parsed.path.lstrip("/"):
+              raise SystemExit("Secret DATABASE_URL em formato inválido.")
+
+          password = unquote(parsed.password or "")
+          if password:
+              print(f"::add-mask::{password}")
+
+          qs = parse_qs(parsed.query)
+          sslmode = (qs.get("sslmode") or ["require"])[0]
+
+          env_path = os.environ["GITHUB_ENV"]
+          with open(env_path, "a", encoding="utf-8") as fh:
+              fh.write(f"POSTGRES_HOST={parsed.hostname}\n")
+              fh.write(f"POSTGRES_PORT={parsed.port or 5432}\n")
+              fh.write(f"POSTGRES_USER={unquote(parsed.username)}\n")
+              fh.write(f"POSTGRES_PASSWORD={password}\n")
+              fh.write(f"POSTGRES_DB={parsed.path.lstrip('/')}\n")
+              fh.write(f"POSTGRES_SSLMODE={sslmode}\n")
+          PY
+
+      - name: Garantir schema inicial no PostgreSQL
+        if: ${{ inputs.dry_run != true }}
+        run: uv run ufclabs db init
+
+      - name: Ingerir eventos concluídos incrementalmente (ESPN MMA API)
+        env:
+          INPUT_SEASONS: ${{ inputs.seasons }}
+          INPUT_LIMIT: ${{ inputs.limit }}
+          INPUT_FULL_REFRESH: ${{ inputs.full_refresh }}
+          INPUT_DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          args=(--mode completed)
+          if [ -n "${INPUT_SEASONS}" ]; then
+            for year in ${INPUT_SEASONS}; do
+              args+=(--season "${year}")
+            done
+          fi
+          if [ -n "${INPUT_LIMIT}" ]; then
+            args+=(--limit "${INPUT_LIMIT}")
+          fi
+          if [ "${INPUT_FULL_REFRESH}" = "true" ]; then
+            args+=(--full-refresh)
+          fi
+          if [ "${INPUT_DRY_RUN}" = "true" ]; then
+            args+=(--dry-run)
+          fi
+          uv run ufclabs ingest espn "${args[@]}"
+
+      - name: Atualizar eventos futuros pós-evento (upcoming)
+        env:
+          INPUT_DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          args=(--mode upcoming)
+          if [ "${INPUT_DRY_RUN}" = "true" ]; then
+            args+=(--dry-run)
+          fi
+          uv run ufclabs ingest espn "${args[@]}"
+
+      - name: Reconstruir toda a camada analítica (dbt build)
+        if: ${{ inputs.dry_run != true }}
+        run: |
+          cp dbt/profiles.yml.example dbt/profiles.yml
+          uv run dbt deps --project-dir dbt --profiles-dir dbt
+          uv run dbt build --target prod --project-dir dbt --profiles-dir dbt
+
+      - name: Publicar cabeçalho do resumo
+        if: ${{ always() }}
+        env:
+          INPUT_SEASONS: ${{ inputs.seasons }}
+          INPUT_FULL_REFRESH: ${{ inputs.full_refresh }}
+          INPUT_DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          {
+            echo "## UfcLabs — Pipeline Semanal (Pós-Evento)"
+            echo "- **Temporadas:** \`${INPUT_SEASONS:-ano atual}\`"
+            echo "- **Full refresh:** \`${INPUT_FULL_REFRESH:-false}\`"
+            echo "- **Modo dry-run:** \`${INPUT_DRY_RUN:-false}\`"
+            echo "- **Execução:** \`${GITHUB_RUN_ID}\` (\`${GITHUB_EVENT_NAME}\`)"
+          } >> "${GITHUB_STEP_SUMMARY}"
+
+      - name: Publicar resumo das camadas raw e marts
+        if: ${{ success() && inputs.dry_run != true }}
+        run: |
+          uv run python - <<'PY' >> "${GITHUB_STEP_SUMMARY}"
+          from ufclabs.db import get_connection
+
+          tables = [
+              ("raw.espn_events", "Eventos (raw)"),
+              ("raw.espn_fights", "Lutas (raw)"),
+              ("raw.espn_fighters", "Lutadores (raw)"),
+              ("raw.espn_fight_stats", "Stats técnicas (raw)"),
+              ("raw.espn_judge_scorecards", "Papeletas de juízes (raw)"),
+              ("marts.fighter_profiles", "Perfis + Radar de Estilo (Pilar 1)"),
+              ("marts.weightclass_benchmarks", "Benchmarks por Categoria (Pilar 1)"),
+              ("marts.brazilian_fighters_summary", "Lutadores Brasileiros (Pilar 1)"),
+              ("marts.upcoming_card_matchups", "Raio-X Próximo Card (Pilar 2)"),
+          ]
+
+          with get_connection() as conn, conn.cursor() as cur:
+              print("")
+              print("| Tabela | Camada / Descrição | Registros |")
+              print("| :--- | :--- | :---: |")
+              for table_name, label in tables:
+                  cur.execute(f"SELECT count(*) AS cnt FROM {table_name}")
+                  row = cur.fetchone()
+                  cnt = row["cnt"] if row else 0
+                  print(f"| `{table_name}` | {label} | {cnt} |")
+          PY
