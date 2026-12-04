@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from ufclabs.scrapers.espn.client import EspnClient, EspnEventBundle
 from ufclabs.scrapers.espn.parsers import (
     extract_espn_id_from_ref,
     parse_espn_event,
@@ -12,6 +13,8 @@ from ufclabs.scrapers.espn.parsers import (
 )
 
 __all__ = [
+    "EspnClient",
+    "EspnEventBundle",
     "extract_espn_id_from_ref",
     "parse_espn_event",
     "parse_espn_fight",
