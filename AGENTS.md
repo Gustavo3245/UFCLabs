@@ -46,12 +46,15 @@ Antes de executar tarefas nessas frentes, ativar e seguir a skill correspondente
 - `ufclabs-ci-automation` — Workflows GitHub Actions custo R$ 0 (CI, job diário `upcoming`, job semanal pós-evento).
 
 ## 7. Estado Atual & Roadmap
-- **Fase Atual:** **Fase 1 — Validação do Pipeline de Dados e Análises** (antes de construir o frontend web).
+- **Fase Atual:** **Fase 1 Concluída — Pipeline de Dados, Análises dbt e Automação Custo R$ 0 validados** (pronto para backfill completo e início da Fase 2 / Frontend Web).
 - **Concluído:**
   - Definição da arquitetura, fontes de custo zero e pilares do produto.
-  - Modelagem inicial do banco de dados (`docs/modelagem-banco.md`, `sql/001_initial_schema.sql` e `sql/002_espn_raw_schema.sql`).
+  - Modelagem do banco de dados (`docs/modelagem-banco.md`, `sql/001_initial_schema.sql` e `sql/002_espn_raw_schema.sql`).
   - Definição das 6 workspace skills do projeto em `.agents/skills/`.
-  - Setup completo da Fase 1 (Parte 1): `uv`, `src-layout`, Docker PostgreSQL 16 (porta `5433`), CLI `ufclabs db check/init`, projeto `dbt Core` e cliente HTTP educado.
+  - Setup completo: `uv`, `src-layout`, Docker PostgreSQL 16 (porta `5433`), CLI `ufclabs db/ingest`, cliente HTTP educado e coletor incremental **ESPN MMA JSON API** (`upcoming` + `completed`, lutadores, 42 métricas técnicas e papeletas de juízes) com carga `UPSERT` idempotente em `raw.espn_*`.
+  - Camada analítica completa em **dbt Core** (`macros` → `staging` → `intermediate` → `marts`: `fighter_profiles` + Radar de Estilo, `weightclass_benchmarks`, `brazilian_fighters_summary` e `upcoming_card_matchups` com Choque de Estilos e `insights_json` em PT-BR) validada com 94 testes de qualidade de dados.
+  - Automação custo R$ 0 em `.github/workflows/` (`ci.yml`, `pipeline-daily-upcoming.yml` e `pipeline-weekly-post-event.yml`).
 - **Próximos Passos:**
-  1. Concluir o coletor incremental da **ESPN MMA JSON API** (`upcoming` + `completed`, lutadores, 42 stats técnicas e notas de juízes) com validação Pydantic v2, fixtures JSON reais e carga `UPSERT` idempotente em `raw.espn_*`.
-  2. Criar os modelos dbt `raw` → `staging` → `marts` e validar as primeiras análises diferenciadas (Radar de Estilo + Raio-X do Próximo Card).
+  1. Configurar o banco PostgreSQL gratuito na nuvem (Supabase ou Neon) e cadastrar o secret `DATABASE_URL` no GitHub para ativar os crons diário e semanal.
+  2. Executar backfill histórico progressivo por temporada (`ufclabs ingest espn --mode completed --season ...`).
+  3. Iniciar a **Fase 2 — Produto Web (`web/`)** em Next.js + Tailwind + gráficos interativos consumindo `marts.*`.
