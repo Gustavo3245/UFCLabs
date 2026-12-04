@@ -1,0 +1,134 @@
+version: 2
+
+models:
+  - name: stg_espn__events
+    description: "Eventos do UFC limpos com datas ISO/UTC e localização padronizada."
+    columns:
+      - name: event_id
+        data_tests:
+          - unique
+          - not_null
+      - name: event_name
+        data_tests:
+          - not_null
+      - name: status
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["completed", "upcoming"]
+
+  - name: stg_espn__fighters
+    description: "Lutadores limpos com medidas em cm/kg, base em PT-BR e flag de nacionalidade brasileira."
+    columns:
+      - name: fighter_id
+        data_tests:
+          - unique
+          - not_null
+      - name: full_name
+        data_tests:
+          - not_null
+      - name: stance_pt
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["Destro", "Canhoto", "Ambidestro", "Base Aberta", "Lateral"]
+              config:
+                where: "stance_pt is not null"
+
+  - name: stg_espn__fights
+    description: "Lutas padronizadas com categoria PT-BR, método agrupado e duração total em segundos."
+    columns:
+      - name: fight_id
+        data_tests:
+          - unique
+          - not_null
+      - name: event_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_espn__events')
+                field: event_id
+      - name: fighter_a_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_espn__fighters')
+                field: fighter_id
+      - name: fighter_b_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_espn__fighters')
+                field: fighter_id
+      - name: status
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["completed", "upcoming"]
+      - name: method_group
+        data_tests:
+          - accepted_values:
+              arguments:
+                values:
+                  - "KO/TKO"
+                  - "Finalização"
+                  - "Decisão Unânime"
+                  - "Decisão Dividida"
+                  - "Decisão Majoritária"
+                  - "Outros"
+              config:
+                where: "method_group is not null"
+
+  - name: stg_espn__fight_stats
+    description: "Estatísticas por lutador e luta com totais consolidados por alvo e posição."
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - fight_id
+              - fighter_id
+    columns:
+      - name: fight_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_espn__fights')
+                field: fight_id
+      - name: fighter_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_espn__fighters')
+                field: fighter_id
+
+  - name: stg_espn__judge_scorecards
+    description: "Notas finais dos juízes por lutador em lutas encerradas por decisão."
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - fight_id
+              - fighter_id
+              - official_id
+    columns:
+      - name: fight_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_espn__fights')
+                field: fight_id
+      - name: fighter_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_espn__fighters')
+                field: fighter_id
