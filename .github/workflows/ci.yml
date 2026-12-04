@@ -1,0 +1,101 @@
+name: CI — Qualidade, Testes e dbt
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint-unit-and-dbt-parse:
+    name: Lint, Tipagem, Testes Unitários e dbt parse
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout do repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar uv e Python 3.12
+        uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+          enable-cache: true
+
+      - name: Instalar dependências (lockfile congelado)
+        run: uv sync --frozen
+
+      - name: Lint e formatação (ruff)
+        run: |
+          uv run ruff check .
+          uv run ruff format --check .
+
+      - name: Verificação estrita de tipos (mypy)
+        run: uv run mypy
+
+      - name: Testes unitários offline (pytest)
+        run: uv run pytest -m "not integration" -v
+
+      - name: Validar projeto dbt (deps + parse)
+        run: |
+          cp dbt/profiles.yml.example dbt/profiles.yml
+          uv run dbt deps --project-dir dbt --profiles-dir dbt
+          uv run dbt parse --project-dir dbt --profiles-dir dbt
+
+  integration-postgres-and-dbt-build:
+    name: Integração PostgreSQL 16 + dbt build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: ufclabs
+          POSTGRES_USER: ufclabs
+          POSTGRES_PASSWORD: ufclabs
+        ports:
+          - 5433:5432
+        options: >-
+          --health-cmd="pg_isready -U ufclabs -d ufclabs"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=10
+    env:
+      UFCLABS_DATABASE_URL: postgresql://ufclabs:ufclabs@localhost:5433/ufclabs
+      POSTGRES_HOST: localhost
+      POSTGRES_PORT: "5433"
+      POSTGRES_DB: ufclabs
+      POSTGRES_USER: ufclabs
+      POSTGRES_PASSWORD: ufclabs
+    steps:
+      - name: Checkout do repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar uv e Python 3.12
+        uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+          enable-cache: true
+
+      - name: Instalar dependências (lockfile congelado)
+        run: uv sync --frozen
+
+      - name: Aplicar bootstrap SQL e testar conexão
+        run: |
+          uv run ufclabs db check
+          uv run ufclabs db init
+
+      - name: Testes de integração PostgreSQL (pytest)
+        run: uv run pytest -m integration -v
+
+      - name: Executar dbt build completo contra PostgreSQL limpo
+        run: |
+          cp dbt/profiles.yml.example dbt/profiles.yml
+          uv run dbt deps --project-dir dbt --profiles-dir dbt
+          uv run dbt build --project-dir dbt --profiles-dir dbt

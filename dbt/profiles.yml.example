@@ -21,5 +21,5 @@ ufclabs:
       dbname: "{{ env_var('POSTGRES_DB') }}"
       schema: staging
       threads: 4
-      sslmode: require
+      sslmode: "{{ env_var('POSTGRES_SSLMODE', 'require') }}"
       keepalives_idle: 0
