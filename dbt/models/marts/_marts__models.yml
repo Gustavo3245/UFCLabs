@@ -1,0 +1,76 @@
+version: 2
+
+models:
+  - name: fighter_profiles
+    description: "Pilar 1: perfil analítico completo dos lutadores com métricas de carreira, últimas 3 lutas e Radar de Estilo (0-100)."
+    columns:
+      - name: fighter_id
+        data_tests:
+          - unique
+          - not_null
+      - name: full_name
+        data_tests:
+          - not_null
+      - name: style_archetype
+        data_tests:
+          - accepted_values:
+              arguments:
+                values:
+                  - "Striker de Volume"
+                  - "Nocauteador"
+                  - "Wrestler de Controle"
+                  - "Finalizador"
+                  - "Equilibrado"
+              config:
+                where: "style_archetype is not null"
+
+  - name: weightclass_benchmarks
+    description: "Pilar 1: benchmarks históricos por categoria de peso (medidas, idade, taxas de KO/Sub/Decisão e vantagem de envergadura)."
+    columns:
+      - name: weight_class_pt
+        data_tests:
+          - unique
+          - not_null
+      - name: total_fights
+        data_tests:
+          - not_null
+
+  - name: brazilian_fighters_summary
+    description: "Pilar 1: visão consolidada dos lutadores brasileiros, desempenho no UFC e participação no próximo card."
+    columns:
+      - name: fighter_id
+        data_tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('fighter_profiles')
+                field: fighter_id
+
+  - name: upcoming_card_matchups
+    description: "Pilar 2: Raio-X das lutas confirmadas do próximo card com diferenciais físicos, choque de estilos e insights em PT-BR."
+    columns:
+      - name: fight_id
+        data_tests:
+          - unique
+          - not_null
+      - name: event_id
+        data_tests:
+          - not_null
+      - name: fighter_a_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('fighter_profiles')
+                field: fighter_id
+      - name: fighter_b_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('fighter_profiles')
+                field: fighter_id
+      - name: insights_json
+        data_tests:
+          - not_null
