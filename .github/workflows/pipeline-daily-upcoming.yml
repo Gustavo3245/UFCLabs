@@ -1,0 +1,142 @@
+name: Pipeline Diário — Próximo Card (Upcoming)
+
+on:
+  schedule:
+    # 09:00 UTC = 06:00 BRT (horário de Brasília)
+    - cron: "0 9 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Coletar e validar sem gravar no PostgreSQL"
+        type: boolean
+        default: false
+      limit:
+        description: "Limitar número máximo de eventos futuros (opcional)"
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ufclabs-data-pipeline
+  cancel-in-progress: false
+
+jobs:
+  daily-upcoming:
+    name: Atualizar Próximo Card e Raio-X (Pilar 2)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      UFCLABS_LOG_LEVEL: INFO
+      UFCLABS_LOG_JSON: "true"
+      UFCLABS_SCRAPE_DELAY_SEC: "0.5"
+    steps:
+      - name: Checkout do repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar uv e Python 3.12
+        uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+          enable-cache: true
+
+      - name: Instalar dependências (lockfile congelado)
+        run: uv sync --frozen
+
+      - name: Validar secret DATABASE_URL e exportar variáveis dbt
+        if: ${{ inputs.dry_run != true }}
+        run: |
+          uv run python - <<'PY'
+          import os
+          from urllib.parse import parse_qs, unquote, urlparse
+
+          dsn = os.environ.get("DATABASE_URL", "").strip()
+          if not dsn:
+              raise SystemExit("Secret DATABASE_URL não configurado no repositório GitHub.")
+
+          parsed = urlparse(dsn)
+          if not parsed.hostname or not parsed.username or not parsed.path.lstrip("/"):
+              raise SystemExit("Secret DATABASE_URL em formato inválido.")
+
+          password = unquote(parsed.password or "")
+          if password:
+              print(f"::add-mask::{password}")
+
+          qs = parse_qs(parsed.query)
+          sslmode = (qs.get("sslmode") or ["require"])[0]
+
+          env_path = os.environ["GITHUB_ENV"]
+          with open(env_path, "a", encoding="utf-8") as fh:
+              fh.write(f"POSTGRES_HOST={parsed.hostname}\n")
+              fh.write(f"POSTGRES_PORT={parsed.port or 5432}\n")
+              fh.write(f"POSTGRES_USER={unquote(parsed.username)}\n")
+              fh.write(f"POSTGRES_PASSWORD={password}\n")
+              fh.write(f"POSTGRES_DB={parsed.path.lstrip('/')}\n")
+              fh.write(f"POSTGRES_SSLMODE={sslmode}\n")
+          PY
+
+      - name: Garantir schema inicial no PostgreSQL
+        if: ${{ inputs.dry_run != true }}
+        run: uv run ufclabs db init
+
+      - name: Ingerir eventos futuros (ESPN MMA API)
+        env:
+          INPUT_DRY_RUN: ${{ inputs.dry_run }}
+          INPUT_LIMIT: ${{ inputs.limit }}
+        run: |
+          args=(--mode upcoming)
+          if [ "${INPUT_DRY_RUN}" = "true" ]; then
+            args+=(--dry-run)
+          fi
+          if [ -n "${INPUT_LIMIT}" ]; then
+            args+=(--limit "${INPUT_LIMIT}")
+          fi
+          uv run ufclabs ingest espn "${args[@]}"
+
+      - name: Reconstruir Raio-X do Próximo Card (dbt build)
+        if: ${{ inputs.dry_run != true }}
+        run: |
+          cp dbt/profiles.yml.example dbt/profiles.yml
+          uv run dbt deps --project-dir dbt --profiles-dir dbt
+          uv run dbt build --select +upcoming_card_matchups --target prod --project-dir dbt --profiles-dir dbt
+
+      - name: Publicar cabeçalho do resumo
+        if: ${{ always() }}
+        env:
+          INPUT_DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          {
+            echo "## UfcLabs — Pipeline Diário (Upcoming)"
+            echo "- **Modo dry-run:** \`${INPUT_DRY_RUN:-false}\`"
+            echo "- **Execução:** \`${GITHUB_RUN_ID}\` (\`${GITHUB_EVENT_NAME}\`)"
+          } >> "${GITHUB_STEP_SUMMARY}"
+
+      - name: Publicar tabela do próximo card no resumo
+        if: ${{ success() && inputs.dry_run != true }}
+        run: |
+          uv run python - <<'PY' >> "${GITHUB_STEP_SUMMARY}"
+          from ufclabs.db import get_connection
+
+          with get_connection() as conn, conn.cursor() as cur:
+              cur.execute(
+                  """
+                  SELECT event_name, event_date, count(*) AS bouts,
+                         count(*) FILTER (WHERE has_brazilian) AS br_bouts
+                  FROM marts.upcoming_card_matchups
+                  GROUP BY event_name, event_date
+                  ORDER BY event_date ASC NULLS LAST
+                  """
+              )
+              rows = cur.fetchall()
+
+          print("")
+          print("| Próximo Evento | Data | Lutas | Com Brasileiros |")
+          print("| :--- | :---: | :---: | :---: |")
+          for row in rows:
+              print(
+                  f"| {row['event_name']} | {row['event_date']} "
+                  f"| {row['bouts']} | {row['br_bouts']} |"
+              )
+          PY
