@@ -95,12 +95,12 @@ jobs:
           fi
           uv run ufclabs ingest espn "${args[@]}"
 
-      - name: Reconstruir Raio-X do Próximo Card (dbt build)
+      - name: Reconstruir camadas analíticas (dbt build)
         if: ${{ inputs.dry_run != true }}
         run: |
           cp dbt/profiles.yml.example dbt/profiles.yml
           uv run dbt deps --project-dir dbt --profiles-dir dbt
-          uv run dbt build --select +upcoming_card_matchups --target prod --project-dir dbt --profiles-dir dbt
+          uv run dbt build --target prod --project-dir dbt --profiles-dir dbt
 
       - name: Publicar cabeçalho do resumo
         if: ${{ always() }}
