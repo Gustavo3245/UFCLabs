@@ -54,9 +54,15 @@ class EspnEventBundle:
 class EspnClient:
     """Orquestra chamadas à ESPN MMA JSON API retornando modelos Pydantic validados."""
 
-    def __init__(self, http_client: PoliteHttpClient) -> None:
+    def __init__(
+        self,
+        http_client: PoliteHttpClient,
+        *,
+        known_fighter_ids: set[str] | frozenset[str] | None = None,
+    ) -> None:
         self._http = http_client
         self._fighter_cache: dict[str, RawEspnFighter] = {}
+        self._known_fighter_ids: frozenset[str] = frozenset(known_fighter_ids or ())
 
     def _get_json_optional(self, ref_url: str | None) -> dict[str, Any] | None:
         if not ref_url:
@@ -245,8 +251,11 @@ class EspnClient:
                 comp_fighter_id = str(competitor.get("id") or "")
                 athlete_ref = (competitor.get("athlete") or {}).get("$ref")
                 if include_fighters and athlete_ref:
-                    fighter = self.fetch_fighter(str(athlete_ref))
-                    event_fighters[fighter.fighter_id] = fighter
+                    if comp_fighter_id and comp_fighter_id in self._known_fighter_ids:
+                        logger.debug("espn_fighter_skipped_known", fighter_id=comp_fighter_id)
+                    else:
+                        fighter = self.fetch_fighter(str(athlete_ref))
+                        event_fighters[fighter.fighter_id] = fighter
 
                 if is_comp_completed and comp_fighter_id:
                     stats_ref = (competitor.get("statistics") or {}).get("$ref")

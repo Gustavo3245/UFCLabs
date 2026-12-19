@@ -156,3 +156,41 @@ def test_fetch_event_bundle_filters_by_expected_status() -> None:
         result = client.fetch_event_bundle("600062700", expected_status="completed")
 
     assert result is None
+
+
+@respx.mock
+def test_fetch_event_bundle_skips_known_fighters_from_database() -> None:
+    event_full = _load("event_completed.json")
+    single_comp = event_full["competitions"][0]
+    event_small = {**event_full, "competitions": [single_comp]}
+    known_id = str(single_comp["competitors"][0]["id"])
+
+    venue = _load("venue.json")
+    status = _load("competition_status_decision.json")
+    officials = _load("competition_officials.json")
+    stats = _load("competitor_statistics.json")
+    linescores = _load("competitor_linescores.json")
+    athlete = _load("athlete.json")
+    records = _load("athlete_records.json")
+
+    respx.get(f"{ESPN_CORE_BASE}/events/600051441").mock(
+        return_value=httpx.Response(200, json=event_small)
+    )
+    respx.get(url__regex=r".*/venues/.*").mock(return_value=httpx.Response(200, json=venue))
+    respx.get(url__regex=r".*/status.*").mock(return_value=httpx.Response(200, json=status))
+    respx.get(url__regex=r".*/officials.*").mock(return_value=httpx.Response(200, json=officials))
+    respx.get(url__regex=r".*/statistics.*").mock(return_value=httpx.Response(200, json=stats))
+    respx.get(url__regex=r".*/linescores.*").mock(return_value=httpx.Response(200, json=linescores))
+    athlete_route = respx.get(url__regex=r".*/athletes/\d+\?.*").mock(
+        return_value=httpx.Response(200, json=athlete)
+    )
+    respx.get(url__regex=r".*/records.*").mock(return_value=httpx.Response(200, json=records))
+
+    with _make_http() as http:
+        client = EspnClient(http, known_fighter_ids={known_id})
+        bundle = client.fetch_event_bundle("600051441", expected_status="completed")
+
+    assert bundle is not None
+    # Apenas 1 dos 2 lutadores deve ser buscado via HTTP (o outro já estava no banco)
+    assert athlete_route.call_count == 1
+    assert len(bundle.fighters) == 1
