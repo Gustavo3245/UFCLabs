@@ -200,6 +200,14 @@ def get_existing_completed_event_ids(conn: psycopg.Connection[Any]) -> set[str]:
     return {str(row["event_id"]) for row in rows}
 
 
+def get_existing_fighter_ids(conn: psycopg.Connection[Any]) -> set[str]:
+    """Retorna todos os `fighter_id` já persistidos em `raw.espn_fighters`."""
+    with conn.cursor() as cur:
+        cur.execute("SELECT fighter_id FROM raw.espn_fighters")
+        rows = cur.fetchall()
+    return {str(row["fighter_id"]) for row in rows}
+
+
 def upsert_espn_events(conn: psycopg.Connection[Any], events: Sequence[RawEspnEvent]) -> int:
     """Persiste eventos em `raw.espn_events` via UPSERT idempotente."""
     if not events:

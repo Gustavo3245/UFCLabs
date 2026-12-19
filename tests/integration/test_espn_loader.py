@@ -9,6 +9,7 @@ import pytest
 from ufclabs.db import (
     get_connection,
     get_existing_completed_event_ids,
+    get_existing_fighter_ids,
     persist_espn_event_bundle,
 )
 from ufclabs.models import (
@@ -167,6 +168,7 @@ def test_persist_espn_bundle_is_idempotent_and_syncs_upcoming_bouts() -> None:
             persist_espn_event_bundle(conn, completed_bundle)
             persist_espn_event_bundle(conn, completed_bundle)
             completed_ids = get_existing_completed_event_ids(conn)
+            fighter_ids = get_existing_fighter_ids(conn)
             with conn.cursor() as cur:
                 cur.execute(
                     "SELECT count(*) AS cnt FROM raw.espn_fights WHERE event_id = %s",
@@ -176,5 +178,6 @@ def test_persist_espn_bundle_is_idempotent_and_syncs_upcoming_bouts() -> None:
                 assert row is not None and row["cnt"] == 1
 
         assert _TEST_EVENT_ID in completed_ids
+        assert {_TEST_FIGHTER_A, _TEST_FIGHTER_B}.issubset(fighter_ids)
     finally:
         _cleanup_test_rows()
