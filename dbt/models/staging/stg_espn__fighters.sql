@@ -45,6 +45,10 @@ cleaned as (
             or lower(coalesce(s.citizenship, '')) like '%brazil%'
             or lower(coalesce(s.citizenship, '')) like '%brasil%'
         ) as is_brazilian,
+        (
+            lower(trim(s.full_name)) in ('tba', 'tbd', 'opponent tba', 'opponent tbd', 'unknown')
+            or lower(trim(coalesce(s.last_name, ''))) in ('tba', 'tbd')
+        ) as is_placeholder_fighter,
         nullif(trim(s.association_name), '') as team_name,
         nullif(trim(s.weight_class_raw), '') as default_weight_class_en,
         wc.weight_class_pt as default_weight_class_pt,

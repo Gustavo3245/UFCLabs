@@ -9,6 +9,7 @@
 with fighters as (
     select *
     from {{ ref('stg_espn__fighters') }}
+    where not is_placeholder_fighter
 ),
 
 metrics as (
