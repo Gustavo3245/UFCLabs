@@ -26,6 +26,8 @@ models:
     marts:
       +schema: marts
       +materialized: table
+      +post-hook:
+        - "do $$ begin if exists (select 1 from pg_roles where rolname = 'ufclabs_web_reader') then execute 'grant select on {{ this }} to ufclabs_web_reader'; end if; end $$;"
 
 seeds:
   ufclabs:
