@@ -15,6 +15,7 @@ from ufclabs.db import (
     check_connection,
     get_connection,
     get_existing_completed_event_ids,
+    get_existing_fighter_ids,
     persist_espn_event_bundle,
 )
 from ufclabs.exceptions import DatabaseError, UfcLabsError
@@ -110,6 +111,13 @@ def ingest_espn(
         bool,
         typer.Option("--full-refresh", help="Reingere eventos `completed` já salvos no banco."),
     ] = False,
+    skip_existing_fighters: Annotated[
+        bool,
+        typer.Option(
+            "--skip-existing-fighters",
+            help="Não reconsulta atletas já salvos em raw.espn_fighters (acelera backfills).",
+        ),
+    ] = False,
     dry_run: Annotated[
         bool,
         typer.Option("--dry-run", help="Coleta e valida sem gravar no PostgreSQL."),
@@ -118,20 +126,27 @@ def ingest_espn(
     """Ingere eventos, lutas, lutadores, stats e papeletas da ESPN MMA API na camada `raw`."""
     settings = get_settings()
     existing_completed: set[str] = set()
-    if mode == "completed" and not full_refresh and not dry_run:
+    known_fighter_ids: set[str] = set()
+    need_completed_lookup = mode == "completed" and not full_refresh and not dry_run
+    need_fighter_lookup = skip_existing_fighters and not dry_run
+
+    if need_completed_lookup or need_fighter_lookup:
         try:
             with get_connection(settings) as conn:
-                existing_completed = get_existing_completed_event_ids(conn)
+                if need_completed_lookup:
+                    existing_completed = get_existing_completed_event_ids(conn)
+                if need_fighter_lookup:
+                    known_fighter_ids = get_existing_fighter_ids(conn)
         except DatabaseError as exc:
             typer.secho(
-                f"Erro ao consultar eventos existentes: {exc}", fg=typer.colors.RED, err=True
+                f"Erro ao consultar registros existentes: {exc}", fg=typer.colors.RED, err=True
             )
             raise typer.Exit(code=1) from exc
 
     totals = {"events": 0, "fighters": 0, "fights": 0, "fight_stats": 0, "judge_scorecards": 0}
     try:
         with PoliteHttpClient(settings) as http:
-            client = EspnClient(http)
+            client = EspnClient(http, known_fighter_ids=known_fighter_ids)
             if mode == "upcoming":
                 candidate_ids = client.fetch_upcoming_event_ids()
             else:

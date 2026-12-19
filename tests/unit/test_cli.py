@@ -97,7 +97,7 @@ def test_ingest_espn_upcoming_dry_run(monkeypatch: pytest.MonkeyPatch) -> None:
     )
 
     class _FakeClient:
-        def __init__(self, _http: Any) -> None:
+        def __init__(self, _http: Any, **_kwargs: Any) -> None:
             pass
 
         def fetch_upcoming_event_ids(self) -> list[str]:
@@ -114,3 +114,34 @@ def test_ingest_espn_upcoming_dry_run(monkeypatch: pytest.MonkeyPatch) -> None:
     assert result.exit_code == 0
     assert "[DRY-RUN]" in result.stdout
     assert "1 evento(s), 1 luta(s), 1 lutador(es)" in result.stdout
+
+
+def test_ingest_espn_passes_existing_fighter_ids_when_flag_enabled(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    captured_known: dict[str, set[str]] = {}
+    fake_conn = MagicMock()
+
+    @contextmanager
+    def _fake_get_connection(*args: Any, **kwargs: Any) -> Any:
+        yield fake_conn
+
+    class _FakeClient:
+        def __init__(self, _http: Any, *, known_fighter_ids: set[str] | None = None) -> None:
+            captured_known["ids"] = set(known_fighter_ids or ())
+
+        def fetch_season_event_ids(self, _year: int) -> list[str]:
+            return []
+
+    monkeypatch.setattr(cli, "get_connection", _fake_get_connection)
+    monkeypatch.setattr(cli, "get_existing_completed_event_ids", lambda _c: set())
+    monkeypatch.setattr(cli, "get_existing_fighter_ids", lambda _c: {"4423876", "5138111"})
+    monkeypatch.setattr(cli, "EspnClient", _FakeClient)
+
+    result = runner.invoke(
+        cli.app,
+        ["ingest", "espn", "--mode", "completed", "--season", "2025", "--skip-existing-fighters"],
+    )
+
+    assert result.exit_code == 0
+    assert captured_known["ids"] == {"4423876", "5138111"}
